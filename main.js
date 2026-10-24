@@ -293,7 +293,7 @@
     $$("[data-channel]").forEach((a) => {
       const info = links[a.dataset.channel];
       const li = a.closest("li");
-      if (!info || !li) return;
+      if (!info || !li || a.getAttribute("href")) return;   // el HTML manda si ya está escrito
       a.href = info.href;
       if (a.dataset.channel !== "email") { a.target = "_blank"; a.rel = "noopener"; }
       $("strong", a).textContent = info.text;

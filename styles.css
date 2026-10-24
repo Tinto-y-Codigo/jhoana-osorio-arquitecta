@@ -541,6 +541,15 @@ html:not(.js) .splash { display: none; }
 .channel span { font-weight: 400; font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--on-coal-mute); }
 .channel strong { font-family: var(--serif); font-weight: 400; font-size: 1.35rem; }
 .channel:hover { background: rgba(165, 135, 90, .12); border-color: var(--brass); }
+.channel--main { background: var(--brass); border-color: var(--brass); color: var(--coal); }
+.channel--main span { color: rgba(24, 23, 22, .72); }
+.channel--main:hover { background: var(--brass-light); border-color: var(--brass-light); }
+.channel { flex-direction: column; align-items: flex-start; gap: .35rem; text-align: left; }
+.channel strong { font-size: 1.25rem; overflow-wrap: anywhere; font-variant-numeric: lining-nums; font-feature-settings: "lnum"; }
+@media (min-width: 540px) {
+  .channel { flex-direction: row; align-items: baseline; }
+  .channel strong { font-size: 1.35rem; text-align: right; }
+}
 
 /* =============================================================
    14. Footer
@@ -567,6 +576,7 @@ html:not(.js) .splash { display: none; }
   font-weight: 400; font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--on-coal-mute);
 }
 .footer-row nav { display: flex; flex-wrap: wrap; gap: .6rem 1.6rem; }
+.footer-contact { display: flex; flex-wrap: wrap; gap: .6rem 1.6rem; text-transform: none; letter-spacing: .12em; }
 .footer-row a { transition: color .3s var(--ease-out); }
 .footer-row a:hover { color: var(--on-coal); }
 
