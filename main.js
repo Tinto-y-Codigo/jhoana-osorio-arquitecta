@@ -1,0 +1,317 @@
+(function () {
+  "use strict";
+  /* Jhoana Osorio · Arquitecta — main.js
+     Script clásico (IIFE). El contenido vive en el HTML; aquí solo se enriquece. */
+
+  const data = window.__BRAND__ || {};
+  const $  = (sel, scope) => (scope || document).querySelector(sel);
+  const $$ = (sel, scope) => Array.from((scope || document).querySelectorAll(sel));
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fineHover = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const pad = (n) => String(n).padStart(2, "0");
+  const escHTML = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+  function safe(fn, name) {
+    try { fn(); } catch (e) { console.warn("[" + name + "]", e); }
+  }
+
+  /* ---------- Splash: el monograma se dibuja y se retira ---------- */
+  function initSplash() {
+    const splash = $("[data-splash]");
+    if (!splash) return;
+    let done = false;
+    const hide = () => {
+      if (done) return;
+      done = true;
+      splash.classList.add("is-out");
+    };
+    const wait = () => setTimeout(hide, Math.max(0, 1600 - performance.now()));
+    if (document.readyState === "complete") wait();
+    else window.addEventListener("load", wait, { once: true });
+    setTimeout(hide, 3800);
+  }
+
+  /* ---------- Nav: sólida al bajar + menú móvil ---------- */
+  function initNav() {
+    const nav = $("[data-nav]");
+    const toggle = $("[data-menu-toggle]");
+    const menu = $("[data-menu]");
+    if (!nav) return;
+
+    const onScroll = () => nav.classList.toggle("is-solid", window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    if (!toggle || !menu) return;
+    const label = $(".nav-toggle-label", toggle);
+    const setOpen = (open) => {
+      menu.hidden = !open;
+      toggle.setAttribute("aria-expanded", String(open));
+      nav.classList.toggle("is-menu-open", open);
+      document.documentElement.style.overflow = open ? "hidden" : "";
+      if (label) label.textContent = open ? "Cerrar" : "Menú";
+    };
+    toggle.addEventListener("click", () => setOpen(menu.hidden));
+    menu.addEventListener("click", (e) => { if (e.target.closest("a")) setOpen(false); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !menu.hidden) setOpen(false); });
+    matchMedia("(min-width: 960px)").addEventListener("change", (m) => { if (m.matches) setOpen(false); });
+  }
+
+  /* ---------- Hero: el arco se abre hasta llenar la pantalla ---------- */
+  function initHero() {
+    const hero = $("[data-hero]");
+    if (!hero) return;
+    hero.classList.add("is-armed");
+
+    const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+    let target = 0, current = 0, raf = 0;
+
+    const tick = () => {
+      current += (target - current) * 0.14;
+      if (Math.abs(target - current) < 0.0004) current = target;
+      hero.style.setProperty("--p", ease(current).toFixed(4));
+      raf = current !== target ? requestAnimationFrame(tick) : 0;
+    };
+    const measure = () => {
+      const rect = hero.getBoundingClientRect();
+      const distance = Math.max(1, hero.offsetHeight - window.innerHeight);
+      target = clamp(-rect.top / (distance * 0.8), 0, 1);
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+    measure();
+    window.addEventListener("scroll", measure, { passive: true });
+    window.addEventListener("resize", measure);
+  }
+
+  /* ---------- Reveals (umbral bajo + red de seguridad a los 6 s) ---------- */
+  function initReveals() {
+    const items = $$("[data-reveal]");
+    if (!items.length) return;
+    if (!("IntersectionObserver" in window)) {
+      items.forEach((el) => el.classList.add("is-revealed"));
+      return;
+    }
+    const io = new IntersectionObserver((entries) => {
+      const visible = entries.filter((e) => e.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left);
+      visible.forEach((e, i) => {
+        e.target.style.setProperty("--d", Math.min(i * 0.08, 0.4) + "s");
+        e.target.classList.add("is-revealed");
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.01, rootMargin: "0px 0px -6% 0px" });
+    items.forEach((el) => io.observe(el));
+
+    setTimeout(() => {
+      $$("[data-reveal]:not(.is-revealed)").forEach((el) => {
+        if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add("is-revealed");
+      });
+    }, 6000);
+  }
+
+  /* ---------- Cursor: un anillo de latón que se vuelve «Ver» sobre las imágenes ---------- */
+  function initCursor() {
+    const cursor = $("[data-cursor]");
+    if (!cursor || !fineHover) return;
+    const ring = $(".cursor-ring", cursor);
+    let x = 0, y = 0, rx = 0, ry = 0, ready = false, raf = 0;
+
+    const loop = () => {
+      rx += (x - rx) * 0.2;
+      ry += (y - ry) * 0.2;
+      ring.style.transform = "translate3d(" + rx.toFixed(1) + "px," + ry.toFixed(1) + "px,0)";
+      raf = Math.abs(x - rx) + Math.abs(y - ry) > 0.2 ? requestAnimationFrame(loop) : 0;
+    };
+    window.addEventListener("mousemove", (e) => {
+      x = e.clientX; y = e.clientY;
+      if (!ready) {
+        ready = true; rx = x; ry = y;
+        cursor.classList.add("is-ready");
+      }
+      cursor.classList.remove("is-hidden");
+      if (!raf) raf = requestAnimationFrame(loop);
+    }, { passive: true });
+
+    document.addEventListener("mouseover", (e) => {
+      const t = e.target.closest("[data-cursor-view]");
+      if (t && !t.contains(e.relatedTarget)) cursor.classList.add("is-view");
+    });
+    document.addEventListener("mouseout", (e) => {
+      const t = e.target.closest("[data-cursor-view]");
+      if (t && !t.contains(e.relatedTarget)) cursor.classList.remove("is-view");
+      if (!e.relatedTarget) cursor.classList.add("is-hidden");
+    });
+  }
+
+  /* ---------- Galería de proyecto con cortina ---------- */
+  function initLightbox() {
+    const dialog = $("[data-lightbox]");
+    const curtain = $("[data-curtain]");
+    const projects = data.projects || {};
+    if (!dialog || typeof dialog.showModal !== "function") return;
+
+    const track = $("[data-lb-track]", dialog);
+    const thumbs = $("[data-lb-thumbs]", dialog);
+    const elNum = $("[data-lb-num]", dialog);
+    const elName = $("[data-lb-name]", dialog);
+    const elType = $("[data-lb-type]", dialog);
+    const elCurrent = $("[data-lb-current]", dialog);
+    const elTotal = $("[data-lb-total]", dialog);
+    const btnPrev = $("[data-lb-prev]", dialog);
+    const btnNext = $("[data-lb-next]", dialog);
+    const cursor = $("[data-cursor]");
+
+    let slug = null, index = 0, total = 0, busy = false;
+
+    const srcset = (img) => img.src + "-800.webp 800w, " + img.src + "-1600.webp " + img.w + "w";
+
+    function build(key) {
+      const p = projects[key];
+      if (!p) return false;
+      if (slug === key && track.children.length > 0) return true;   // idempotente
+      slug = key;
+      total = p.images.length;
+      elNum.textContent = p.num;
+      elName.textContent = p.name;
+      elType.textContent = p.type + " · " + p.year;
+      elTotal.textContent = pad(total);
+      track.innerHTML = p.images.map((img, i) =>
+        '<figure class="lb-slide" role="group" aria-roledescription="imagen" aria-label="' + (i + 1) + " de " + total + '">' +
+          '<img src="' + escHTML(img.src) + '-1600.webp" srcset="' + escHTML(srcset(img)) + '" sizes="92vw"' +
+          ' width="' + img.w + '" height="' + img.h + '" alt="' + escHTML(img.alt) + '" decoding="async" loading="lazy">' +
+        "</figure>").join("");
+      thumbs.innerHTML = p.images.map((img, i) =>
+        '<button class="lb-thumb" type="button" data-lb-go="' + i + '" aria-label="Ir a la imagen ' + (i + 1) + '">' +
+          '<img src="' + escHTML(img.src) + '-240.webp" alt="" decoding="async">' +
+        "</button>").join("");
+      return true;
+    }
+
+    function eagerAround(i) {
+      $$(".lb-slide img", track).forEach((img, k) => { if (Math.abs(k - i) <= 1) img.loading = "eager"; });
+    }
+
+    function sync(i) {
+      index = clamp(i, 0, total - 1);
+      elCurrent.textContent = pad(index + 1);
+      btnPrev.disabled = index === 0;
+      btnNext.disabled = index === total - 1;
+      $$(".lb-thumb", thumbs).forEach((t, k) => t.setAttribute("aria-current", String(k === index)));
+      const active = thumbs.children[index];
+      if (active) {
+        const left = active.offsetLeft - (thumbs.clientWidth - active.offsetWidth) / 2;
+        thumbs.scrollTo({ left: left, behavior: reduced ? "auto" : "smooth" });
+      }
+      eagerAround(index);
+    }
+
+    function go(i, instant) {
+      const k = clamp(i, 0, total - 1);
+      track.scrollTo({ left: k * track.clientWidth, behavior: instant || reduced ? "auto" : "smooth" });
+      sync(k);
+    }
+
+    function open(key, start) {
+      if (busy || !build(key)) return;
+      busy = true;
+      const show = () => {
+        dialog.showModal();
+        document.documentElement.style.overflow = "hidden";
+        go(start || 0, true);
+        track.focus({ preventScroll: true });
+        if (curtain) curtain.classList.remove("is-in");
+        if (cursor) cursor.classList.add("is-hidden");
+        busy = false;
+      };
+      if (curtain && !reduced) {
+        curtain.classList.remove("is-out", "is-cover");
+        void curtain.offsetWidth;
+        curtain.classList.add("is-in");
+        setTimeout(show, 560);
+      } else {
+        show();
+      }
+    }
+
+    function close() {
+      if (!dialog.open) return;
+      if (curtain && !reduced) {
+        curtain.classList.add("is-cover");
+        dialog.close();
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          curtain.classList.remove("is-cover");
+          curtain.classList.add("is-out");
+          setTimeout(() => curtain.classList.remove("is-out"), 750);
+        }));
+      } else {
+        dialog.close();
+      }
+    }
+
+    dialog.addEventListener("close", () => { document.documentElement.style.overflow = ""; });
+    dialog.addEventListener("cancel", (e) => { e.preventDefault(); close(); });
+    $("[data-lb-close]", dialog).addEventListener("click", close);
+    btnPrev.addEventListener("click", () => go(index - 1));
+    btnNext.addEventListener("click", () => go(index + 1));
+    thumbs.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-lb-go]");
+      if (b) go(Number(b.dataset.lbGo));
+    });
+    dialog.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { e.preventDefault(); go(index + 1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); go(index - 1); }
+    });
+
+    let scrollTimer = 0;
+    track.addEventListener("scroll", () => {
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => {
+        const i = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+        if (i !== index) sync(i);
+      }, 60);
+    }, { passive: true });
+    window.addEventListener("resize", () => { if (dialog.open) go(index, true); });
+
+    document.addEventListener("click", (e) => {
+      const trigger = e.target.closest("[data-open]");
+      if (!trigger || !projects[trigger.dataset.open]) return;
+      e.preventDefault();
+      open(trigger.dataset.open, Number(trigger.dataset.index || 0));
+    });
+  }
+
+  /* ---------- Contacto: muestra los canales que estén configurados ---------- */
+  function initContact() {
+    const c = data.contact || {};
+    const links = {
+      whatsapp: c.whatsapp ? { href: "https://wa.me/" + String(c.whatsapp).replace(/\D/g, ""), text: c.whatsapp } : null,
+      email: c.email ? { href: "mailto:" + c.email, text: c.email } : null,
+      instagram: c.instagram ? { href: "https://instagram.com/" + String(c.instagram).replace(/^@/, ""), text: "@" + String(c.instagram).replace(/^@/, "") } : null,
+    };
+    $$("[data-channel]").forEach((a) => {
+      const info = links[a.dataset.channel];
+      const li = a.closest("li");
+      if (!info || !li) return;
+      a.href = info.href;
+      if (a.dataset.channel !== "email") { a.target = "_blank"; a.rel = "noopener"; }
+      $("strong", a).textContent = info.text;
+      li.hidden = false;
+    });
+  }
+
+  function boot() {
+    safe(initSplash, "initSplash");
+    safe(initNav, "initNav");
+    safe(initHero, "initHero");
+    safe(initReveals, "initReveals");
+    safe(initCursor, "initCursor");
+    safe(initLightbox, "initLightbox");
+    safe(initContact, "initContact");
+    document.documentElement.classList.add("is-ready");
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();

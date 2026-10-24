@@ -1,0 +1,28 @@
+{
+  "project": "Jhoana Osorio · Arquitecta",
+  "path": "Johana Arquitecta",
+  "industry": "arquitectura / diseño interior (portafolio personal)",
+  "built_date": "2026-10-24",
+  "archetype": "01 Cream (adaptado a lujo silencioso, secciones carbón)",
+  "ui_style": "Exaggerated Minimalism",
+  "palette_family": "Hueso + carbón + latón",
+  "palette": { "bone": "#efece6", "coal": "#181716", "brass": "#a5875a", "ink": "#1d1b18" },
+  "typography_pairing": "Cormorant Garamond + Jost + Pinyon Script (firma)",
+  "signature_effect": "Arco que se abre: la foto del hero pasa de ventana en arco a pantalla completa con el scroll",
+  "hero_topology": "Nombre partido a los lados de un arco con foto (sticky reveal)",
+  "wow_recipe": "R2 — Lujo Silencioso",
+  "ambition": "MEDIA",
+  "effects": ["hero arch reveal (scroll, vanilla)", "reveal opacidad + translate", "cursor anillo latón con «Ver»", "cortina al abrir galería", "tipografía display enorme"],
+  "libraries": "ninguna (vanilla JS, sin GSAP)",
+  "sections": { "hero": "H8", "intro": "I2", "rooms": "R6", "experiences": "E4", "process": "E6", "trust": "none", "location": "none", "faq": "F3", "cta": "C5", "footer": "FT4" },
+  "typo_signature": "TY2",
+  "signature_moment": "M6",
+  "copy_phrases_used": [
+    "Primero la luz. Luego la materia, la curva y el recorrido.",
+    "Al final, la marca encuentra su lugar.",
+    "Del primer trazo a la imagen final",
+    "El render convence. El plano construye.",
+    "Cómo toma forma un espacio",
+    "Hablemos de tu próximo espacio."
+  ]
+}
