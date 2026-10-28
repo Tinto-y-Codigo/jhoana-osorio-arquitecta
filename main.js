@@ -21,11 +21,13 @@
   function initSplash() {
     const splash = $("[data-splash]");
     if (!splash) return;
+    if (document.documentElement.classList.contains("no-splash")) { splash.remove(); return; }
     let done = false;
     const hide = () => {
       if (done) return;
       done = true;
       splash.classList.add("is-out");
+      try { sessionStorage.setItem("jo-intro", "1"); } catch (_) {}   // solo una vez por visita
     };
     const wait = () => setTimeout(hide, Math.max(0, 1600 - performance.now()));
     if (document.readyState === "complete") wait();
@@ -181,6 +183,7 @@
         '<figure class="lb-slide" role="group" aria-roledescription="imagen" aria-label="' + (i + 1) + " de " + total + '">' +
           '<img src="' + escHTML(img.src) + '-1600.webp" srcset="' + escHTML(srcset(img)) + '" sizes="92vw"' +
           ' width="' + img.w + '" height="' + img.h + '" alt="' + escHTML(img.alt) + '" decoding="async" loading="lazy">' +
+          (img.title ? '<figcaption class="lb-cap">' + escHTML(img.title) + "</figcaption>" : "") +
         "</figure>").join("");
       thumbs.innerHTML = p.images.map((img, i) =>
         '<button class="lb-thumb" type="button" data-lb-go="' + i + '" aria-label="Ir a la imagen ' + (i + 1) + '">' +
@@ -301,14 +304,161 @@
     });
   }
 
+  /* ---------- Portafolio: cada sala es un muro que se recorre con el scroll ---------- */
+  function initGallery() {
+    const salas = $$("[data-sala]");
+    if (!salas.length) return;
+    document.documentElement.classList.add("has-gallery");
+
+    const hud = $("[data-hud]");
+    const hudNum = $("[data-hud-num]");
+    const hudName = $("[data-hud-name]");
+    const hudCount = $("[data-hud-count]");
+    const hudBar = $("[data-hud-bar]");
+    const smooth = (t) => t * t * (3 - 2 * t);
+    const SPEED = 1.25;   // el muro avanza un poco más rápido que el dedo/la rueda
+
+    const rooms = salas.map((sala, i) => ({
+      sala, i,
+      track: $(".sala-track", sala),
+      mark: $(".sala-mark", sala),
+      arts: $$(".art", sala),
+      centers: [], dist: 0, top: 0, run: 0, x: 0,
+    }));
+    let raf = 0, current = -1;
+
+    function measure() {
+      const vw = window.innerWidth, vh = window.innerHeight;
+      rooms.forEach((r) => {
+        r.dist = Math.max(0, r.track.scrollWidth - vw);
+        r.run = r.dist / SPEED;
+        r.sala.style.height = Math.round(r.run + vh) + "px";
+        r.centers = r.arts.map((a) => a.offsetLeft + a.offsetWidth / 2);
+      });
+      rooms.forEach((r) => { r.top = r.sala.getBoundingClientRect().top + window.scrollY; });
+      request();
+    }
+
+    function frame() {
+      raf = 0;
+      const y = window.scrollY, vw = window.innerWidth, vh = window.innerHeight;
+      let moving = false, active = -1, activeP = 0;
+      rooms.forEach((r) => {
+        const p = r.run ? clamp((y - r.top) / r.run, 0, 1) : 0;
+        const target = p * r.dist;
+        if (!r.loaded && y + vh * 2 > r.top && y < r.top + r.run + vh * 2) {
+          r.loaded = true;   // las obras viajan en horizontal: se cargan antes de entrar a la sala
+          $$("img", r.track).forEach((img) => { img.loading = "eager"; });
+        }
+        if (y + vh > r.top && y < r.top + r.run + vh) {
+          r.x += (target - r.x) * 0.18;
+          if (Math.abs(target - r.x) < 0.4) r.x = target; else moving = true;
+          r.track.style.transform = "translate3d(" + (-r.x).toFixed(1) + "px,0,0)";
+          if (r.mark) r.mark.style.transform = "translate3d(" + (-r.x * 0.22).toFixed(1) + "px,-50%,0)";
+          r.arts.forEach((a, k) => {
+            const d = (r.centers[k] - r.x - vw / 2) / (vw * 0.6);
+            a.style.setProperty("--f", smooth(Math.max(0, 1 - Math.abs(d))).toFixed(3));
+            a.style.setProperty("--s", clamp(d, -1, 1).toFixed(3));
+          });
+          if (y >= r.top - vh * 0.5 && y < r.top + r.run + vh * 0.4) { active = r.i; activeP = p; }
+        } else {
+          r.x = target;
+        }
+      });
+      if (hud) {
+        hud.classList.toggle("is-on", active > -1);
+        if (active > -1) {
+          if (active !== current) {
+            current = active;
+            hudNum.textContent = salas[active].dataset.num;
+            hudName.textContent = salas[active].dataset.name;
+            hudCount.textContent = pad(active + 1);
+          }
+          hudBar.style.transform = "scaleX(" + activeP.toFixed(3) + ")";
+        }
+      }
+      if (moving) raf = requestAnimationFrame(frame);
+    }
+    function request() { if (!raf) raf = requestAnimationFrame(frame); }
+
+    measure();
+    window.addEventListener("scroll", request, { passive: true });
+    let rt = 0;
+    window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(measure, 120); });
+    window.addEventListener("load", () => {
+      measure();
+      // con las salas ya medidas, un enlace #sala-x debe caer en su lugar
+      const target = location.hash && document.getElementById(location.hash.slice(1));
+      if (target) window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY, behavior: "auto" });
+    });
+
+    // Obras: inclinación suave y una linterna que sigue el cursor
+    if (!fineHover) return;
+    $$(".art-frame").forEach((frameEl) => {
+      const win = $(".art-window", frameEl);
+      frameEl.addEventListener("mousemove", (e) => {
+        const b = frameEl.getBoundingClientRect();
+        const px = (e.clientX - b.left) / b.width, py = (e.clientY - b.top) / b.height;
+        frameEl.style.setProperty("--ry", ((px - 0.5) * 6).toFixed(2) + "deg");
+        frameEl.style.setProperty("--rx", ((0.5 - py) * 5).toFixed(2) + "deg");
+        win.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
+        win.style.setProperty("--my", (py * 100).toFixed(1) + "%");
+        win.style.setProperty("--hl", "1");
+      });
+      frameEl.addEventListener("mouseout", (e) => {
+        if (frameEl.contains(e.relatedTarget)) return;
+        frameEl.style.setProperty("--ry", "0deg");
+        frameEl.style.setProperty("--rx", "0deg");
+        win.style.setProperty("--hl", "0");
+      });
+    });
+  }
+
+  /* ---------- Formulario: arma el mensaje y lo abre en WhatsApp o correo ---------- */
+  function initContactForm() {
+    const form = $("[data-contact-form]");
+    if (!form) return;
+    const c = data.contact || {};
+    const phone = String(c.whatsapp || "+57 310 525 2177").replace(/\D/g, "");
+    const email = c.email || "arquitectajhoana@gmail.com";
+    const err = $("[data-form-error]", form);
+
+    const compose = () => {
+      const f = new FormData(form);
+      const get = (k) => String(f.get(k) || "").trim();
+      let ok = true;
+      ["nombre", "tipo", "mensaje"].forEach((k) => {
+        const field = form.elements[k].closest(".field");
+        const bad = !get(k);
+        field.classList.toggle("is-invalid", bad);
+        if (bad) ok = false;
+      });
+      err.hidden = ok;
+      if (!ok) return null;
+      return "Hola Jhoana, soy " + get("nombre") + ".\n" +
+        "Tipo de espacio: " + get("tipo") + (get("ciudad") ? " en " + get("ciudad") : "") + ".\n\n" + get("mensaje");
+    };
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const text = compose();
+      if (text) window.open("https://wa.me/" + phone + "?text=" + encodeURIComponent(text), "_blank", "noopener");
+    });
+    $("[data-send-email]", form).addEventListener("click", () => {
+      const text = compose();
+      if (text) location.href = "mailto:" + email + "?subject=" + encodeURIComponent("Proyecto de diseño interior") + "&body=" + encodeURIComponent(text);
+    });
+  }
+
   function boot() {
     safe(initSplash, "initSplash");
     safe(initNav, "initNav");
     safe(initHero, "initHero");
+    safe(initGallery, "initGallery");
     safe(initReveals, "initReveals");
     safe(initCursor, "initCursor");
     safe(initLightbox, "initLightbox");
     safe(initContact, "initContact");
+    safe(initContactForm, "initContactForm");
     document.documentElement.classList.add("is-ready");
   }
 
