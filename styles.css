@@ -130,6 +130,43 @@ html:not(.js) .splash { display: none; }
 }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
+/* Entrada de 20 s: monograma, fotos de la galería y el arco del inicio que se cierra */
+.splash.is-playing { animation: none; }
+.intro-stage { position: absolute; inset: 0; overflow: hidden; isolation: isolate; }
+.intro-slide { position: absolute; inset: 0; visibility: hidden; background: var(--coal); }
+.intro-slide img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); }
+.intro-slide.is-on { visibility: visible; animation: introUp .8s var(--ease-io) both; }
+.intro-slide:nth-child(even).is-on { animation-name: introSide; }
+.intro-slide.is-on img { animation: introZoom 2.6s var(--ease-out) both; }
+@keyframes introUp { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+@keyframes introSide { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+@keyframes introZoom { from { transform: scale(1.18); } to { transform: scale(1.02); } }
+
+.intro-ui {
+  position: absolute; inset: auto 0 0 0; isolation: isolate;
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem;
+  padding: 7rem var(--gutter) calc(1.6rem + env(safe-area-inset-bottom));
+  color: var(--ink); transition: color .5s var(--ease-out);
+}
+.intro-ui::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(to top, rgba(18, 16, 14, .78), rgba(18, 16, 14, 0));
+  opacity: 0; transition: opacity .5s var(--ease-out);
+}
+.is-photos .intro-ui { color: var(--paper); }
+.is-photos .intro-ui::before { opacity: 1; }
+.intro-cap { display: grid; gap: .3rem; }
+.intro-cap strong { font-family: var(--serif); font-weight: 300; font-size: clamp(1.9rem, 4.4vw, 3.6rem); line-height: 1; }
+.intro-cap span { font-weight: 400; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; }
+.intro-skip {
+  flex: none; min-height: 44px; padding: .7rem 1.1rem;
+  border: 1px solid currentColor;
+  font-weight: 400; font-size: 11px; letter-spacing: .2em; text-transform: uppercase;
+}
+.intro-bar { position: absolute; left: 0; bottom: 0; width: 100%; height: 2px; background: var(--brass); transform: scaleX(0); transform-origin: left; }
+.is-playing .intro-bar { animation: introBar 20s linear forwards; }
+@keyframes introBar { to { transform: scaleX(1); } }
+
 /* =============================================================
    5. Cursor (solo punteros finos)
    ============================================================= */
@@ -797,6 +834,8 @@ html:not(.js) .splash { display: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .hero-cue i::after { animation: none; }
+  .intro-slide.is-on, .intro-slide:nth-child(even).is-on { animation-name: vtFade; }
+  .intro-slide.is-on img { animation: none; }
   .lb-track { scroll-behavior: auto; }
 }
 
@@ -806,6 +845,7 @@ html:not(.js) .splash { display: none; }
 @view-transition { navigation: auto; }
 ::view-transition-old(root) { animation: vtOut .45s var(--ease-io) both; }
 ::view-transition-new(root) { animation: vtIn .6s var(--ease-out) both; }
+@keyframes vtFade { from { opacity: 0; } }
 @keyframes vtOut { to { opacity: 0; } }
 @keyframes vtIn { from { opacity: 0; transform: translateY(10px); } }
 

@@ -17,22 +17,80 @@
     try { fn(); } catch (e) { console.warn("[" + name + "]", e); }
   }
 
-  /* ---------- Splash: el monograma se dibuja y se retira ---------- */
+  /* ---------- Entrada (20 s): monograma, fotos de la galería y el arco que se cierra sobre el inicio ---------- */
+  const INTRO = { photos: 2400, each: 1500, arch: 17400, end: 20000 };
+  const INTRO_SHOTS = [   // [proyecto, foto, encuadre en pantallas verticales]
+    ["kaneli", 0, "50% 50%"], ["inity", 0, "62% 50%"], ["gabo-pr", 3, "45% 50%"], ["estetica", 0, "55% 50%"],
+    ["natro", 0, "60% 50%"], ["beret", 0, "72% 50%"], ["gabo-envigado", 0, "50% 50%"], ["hogar", 0, "20% 50%"],
+    ["kaneli", 3, "32% 50%"], ["gabo-pr", 0, "50% 50%"],
+  ];
+  const heroArch = { hold: null, release: null };   // lo llena initHero
+
   function initSplash() {
     const splash = $("[data-splash]");
     if (!splash) return;
     if (document.documentElement.classList.contains("no-splash")) { splash.remove(); return; }
+
+    const stage = $("[data-intro-stage]", splash);
+    const cap = $("[data-intro-cap]", splash);
+    const skip = $("[data-intro-skip]", splash);
+    const behind = $$("body > main, body > footer, body > .nav, body > .skip-link");
+    const timers = [];
+    const at = (ms, fn) => timers.push(setTimeout(() => safe(fn, "intro"), ms));
     let done = false;
-    const hide = () => {
+
+    const slides = INTRO_SHOTS.map(([slug, n, pos]) => {
+      const p = (data.projects || {})[slug];
+      const img = p && p.images[n];
+      if (!img) return null;
+      const el = document.createElement("div");
+      el.className = "intro-slide";
+      el.style.setProperty("--pos", pos);
+      el.innerHTML = '<img alt="" decoding="sync" sizes="(max-aspect-ratio: 16/9) 178vh, 100vw" srcset="' +
+        escHTML(img.src) + "-800.webp 800w, " + escHTML(img.src) + "-1600.webp " + img.w + 'w">';
+      stage.appendChild(el);
+      const s = { el, p, ready: false };
+      $("img", el).decode().then(() => { s.ready = true; }, () => {});   // decodificada antes de mostrarse: sin fotogramas negros
+      return s;
+    }).filter(Boolean);
+
+    const finish = () => {
       if (done) return;
       done = true;
+      timers.forEach(clearTimeout);
       splash.classList.add("is-out");
-      try { sessionStorage.setItem("jo-intro", "1"); } catch (_) {}   // solo una vez por visita
+      behind.forEach((el) => { el.inert = false; });
+      document.documentElement.style.overflow = "";
+      document.removeEventListener("keydown", onKey);
+      if (heroArch.release) heroArch.release();
+      setTimeout(() => splash.remove(), 1000);
     };
-    const wait = () => setTimeout(hide, Math.max(0, 1600 - performance.now()));
-    if (document.readyState === "complete") wait();
-    else window.addEventListener("load", wait, { once: true });
-    setTimeout(hide, 3800);
+    const onKey = (e) => { if (e.key === "Escape") finish(); };
+
+    splash.classList.add("is-playing");
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    window.scrollTo({ top: 0, behavior: "auto" });
+    document.documentElement.style.overflow = "hidden";
+    behind.forEach((el) => { el.inert = true; });
+    document.addEventListener("keydown", onKey);
+    skip.addEventListener("click", finish);
+
+    slides.forEach((s, i) => at(INTRO.photos + i * INTRO.each, () => {
+      if (!s.ready) return;   // conexión lenta: se queda la foto anterior
+      s.el.style.zIndex = i + 1;
+      s.el.classList.add("is-on");
+      splash.classList.add("is-photos");
+      at(300, () => {   // el nombre cambia cuando la foto ya cubre la anterior
+        $("strong", cap).textContent = s.p.name;
+        $("span", cap).textContent = s.p.type + " · " + s.p.year;
+      });
+    }));
+    at(INTRO.arch - 200, () => { if (heroArch.hold) heroArch.hold(); });
+    at(INTRO.arch, () => {
+      splash.classList.add("is-out");
+      if (heroArch.release) heroArch.release(INTRO.end - INTRO.arch);
+    });
+    at(INTRO.end, finish);
   }
 
   /* ---------- Nav: sólida al bajar + menú móvil ---------- */
@@ -68,9 +126,26 @@
     hero.classList.add("is-armed");
 
     const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
-    let target = 0, current = 0, raf = 0;
+    let target = 0, current = 0, raf = 0, held = false;
+
+    // La entrada termina con la foto a pantalla completa y el arco cerrándose hasta su sitio
+    heroArch.hold = () => { held = true; hero.style.setProperty("--p", "1"); };
+    heroArch.release = (ms) => {
+      if (!held) return;
+      if (!ms) { held = false; current = 0; hero.style.setProperty("--p", "0"); measure(); return; }
+      const t0 = performance.now();
+      const close = (now) => {
+        if (!held) return;
+        const t = clamp((now - t0) / ms, 0, 1);
+        hero.style.setProperty("--p", (1 - ease(clamp((t - 0.2) / 0.8, 0, 1))).toFixed(4));
+        if (t < 1) requestAnimationFrame(close);
+        else { held = false; measure(); }
+      };
+      requestAnimationFrame(close);
+    };
 
     const tick = () => {
+      if (held) { raf = 0; return; }
       current += (target - current) * 0.14;
       if (Math.abs(target - current) < 0.0004) current = target;
       hero.style.setProperty("--p", ease(current).toFixed(4));

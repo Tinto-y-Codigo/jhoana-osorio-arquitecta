@@ -23,11 +23,22 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap">
   <link rel="preload" as="image" href="assets/img/hero-terraza-1536.webp" imagesrcset="assets/img/hero-terraza-900.webp 900w, assets/img/hero-terraza-1536.webp 1536w" imagesizes="100vw" fetchpriority="high">
-  <link rel="stylesheet" href="styles.css?v=20261028">
+  <link rel="stylesheet" href="styles.css?v=20261222">
 
-  <script>document.documentElement.classList.add("js");try{if(sessionStorage.getItem("jo-intro"))document.documentElement.classList.add("no-splash")}catch(e){}</script>
-  <script defer src="lib/manifest.js?v=20261028"></script>
-  <script defer src="main.js?v=20261028"></script>
+  <script>
+    /* La entrada se ve al cargar o recargar el inicio; no al volver desde otra página del sitio ni al ir a una sección */
+    (function (d) {
+      d.classList.add("js");
+      try {
+        var nav = performance.getEntriesByType("navigation")[0], type = nav ? nav.type : "navigate";
+        var home = location.href.split(/[?#]/)[0].replace(/[^/]*$/, "");
+        var inside = type === "navigate" && document.referrer.indexOf(home) === 0;
+        if (location.hash || inside || type === "back_forward") d.classList.add("no-splash");
+      } catch (e) {}
+    })(document.documentElement);
+  </script>
+  <script defer src="lib/manifest.js?v=20261222"></script>
+  <script defer src="main.js?v=20261222"></script>
 </head>
 <body class="page-home">
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -42,8 +53,8 @@
       <ellipse cx="50" cy="48" rx="8.5" ry="20" fill="none" stroke="currentColor" stroke-width="1.6"/>
     </symbol>
   </svg>
-  <div class="splash" data-splash aria-hidden="true">
-    <svg class="splash-mono" viewBox="0 0 100 100">
+  <div class="splash" data-splash>
+    <svg class="splash-mono" aria-hidden="true" viewBox="0 0 100 100">
       <circle pathLength="1" cx="50" cy="50" r="48" stroke-width="1.2"/>
       <ellipse pathLength="1" cx="50" cy="48" rx="46.5" ry="28" stroke-width=".6"/>
       <ellipse pathLength="1" cx="50" cy="48" rx="28" ry="37" stroke-width=".6"/>
@@ -51,6 +62,12 @@
       <ellipse pathLength="1" cx="50" cy="48" rx="8.5" ry="20" stroke-width="1.2"/>
     </svg>
     <p class="splash-name">Jhoana Osorio</p>
+    <div class="intro-stage" data-intro-stage aria-hidden="true"></div>
+    <div class="intro-ui">
+      <p class="intro-cap" data-intro-cap aria-hidden="true"><strong></strong><span></span></p>
+      <button class="intro-skip" type="button" data-intro-skip>Saltar entrada</button>
+      <i class="intro-bar" aria-hidden="true"></i>
+    </div>
   </div>
 
   <div class="cursor" data-cursor aria-hidden="true">
