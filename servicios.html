@@ -3,201 +3,141 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Servicios · Jhoana Osorio, Arquitecta</title>
+  <title>Servicios · Jhoana Rodríguez, Arquitecta</title>
   <meta name="description" content="Arquitectura, diseño interior, modelado 3D y renderizado fotorrealista para restaurantes, comercio, salud y bienestar.">
-  <meta name="theme-color" content="#efece6">
-  <meta name="author" content="Jhoana Marcela Osorio Rodríguez">
-
+  <meta name="theme-color" content="#181716">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_CO">
-  <meta property="og:title" content="Servicios · Jhoana Osorio, Arquitecta">
+  <meta property="og:title" content="Servicios · Jhoana Rodríguez, Arquitecta">
   <meta property="og:description" content="Arquitectura, diseño interior, modelado 3D y renderizado fotorrealista para restaurantes, comercio, salud y bienestar.">
   <meta property="og:image" content="https://tinto-y-codigo.github.io/jhoana-osorio-arquitecta/assets/img/og-jhoana-osorio.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap">
-  <link rel="stylesheet" href="styles.css?v=20261222">
-
-  <script>document.documentElement.classList.add("js");</script>
-  <script defer src="lib/manifest.js?v=20261222"></script>
-  <script defer src="main.js?v=20261222"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Italiana&family=Jost:wght@300;400;500&display=swap">
+  <link rel="stylesheet" href="styles.css?v=20261223">
+  <script>document.documentElement.classList.add("js");try{if(sessionStorage.getItem("jr-intro"))document.documentElement.classList.add("seen")}catch(e){}</script>
+  <script defer src="lib/lenis.min.js?v=20261223"></script>
+  <script defer src="lib/manifest.js?v=20261223"></script>
+  <script defer src="main.js?v=20261223"></script>
 </head>
-<body class="page-servicios">
-  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+<body class="is-over">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
 
-  <!-- Monograma (trazado del logo de la portada del portafolio) -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <symbol id="mono" viewBox="0 0 100 100">
-      <circle cx="50" cy="50" r="48" fill="none" stroke="currentColor" stroke-width="1.6"/>
-      <ellipse cx="50" cy="48" rx="46.5" ry="28" fill="none" stroke="currentColor" stroke-width=".8"/>
-      <ellipse cx="50" cy="48" rx="28" ry="37" fill="none" stroke="currentColor" stroke-width=".8"/>
-      <ellipse cx="50" cy="48" rx="27.5" ry="20" fill="none" stroke="currentColor" stroke-width="1.6"/>
-      <ellipse cx="50" cy="48" rx="8.5" ry="20" fill="none" stroke="currentColor" stroke-width="1.6"/>
-    </symbol>
-  </svg>
-
-  <div class="cursor" data-cursor aria-hidden="true">
-    <span class="cursor-dot"></span>
-    <span class="cursor-ring"><span class="cursor-label">Ver</span></span>
-  </div>
-
-  <header class="nav" data-nav>
-    <a class="brand" href="index.html" aria-label="Jhoana Osorio, inicio">
-      <svg class="brand-mono" aria-hidden="true"><use href="#mono"/></svg>
-      <span class="brand-name">Jhoana Osorio</span>
-    </a>
-    <nav class="nav-links" aria-label="Principal">
-      <a href="portafolio.html">Portafolio</a>
+  <header class="hd at-top" data-hd>
+    <a class="logo" href="index.html" aria-label="Arquitecta Jhoana Rodriguez, inicio"><span class="logo-a">Jhoana Rodriguez</span><span class="logo-b">Arquitecta</span></a>
+    <a class="hd-pill" href="contacto.html">Hablemos <i aria-hidden="true">→</i></a>
+    <nav class="hd-nav" aria-label="Principal">
       <a href="estudio.html">Estudio</a>
-      <a href="servicios.html" aria-current="page">Servicios</a>
-      <a href="contacto.html" class="nav-cta">Contacto</a>
+      <a href="portafolio.html">Proyectos</a>
+      <a href="servicios.html" aria-current=page>Servicios</a>
+      <a href="contacto.html">Contacto</a>
     </nav>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
-      <span class="nav-toggle-label">Menú</span>
-      <span class="nav-toggle-lines" aria-hidden="true"></span>
-    </button>
+    <button class="hd-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-btn>Menú</button>
   </header>
-
   <div class="menu" id="menu" data-menu hidden>
     <nav aria-label="Menú móvil">
-      <a href="index.html"><span>I</span>Inicio</a>
-      <a href="portafolio.html"><span>II</span>Portafolio</a>
-      <a href="estudio.html"><span>III</span>Estudio</a>
-      <a href="servicios.html" aria-current="page"><span>IV</span>Servicios</a>
-      <a href="contacto.html"><span>V</span>Contacto</a>
+      <a href="index.html">Inicio</a>
+      <a href="estudio.html">Estudio</a>
+      <a href="portafolio.html">Proyectos</a>
+      <a href="servicios.html" aria-current=page>Servicios</a>
+      <a href="contacto.html">Contacto</a>
     </nav>
-    <p class="menu-foot">Arquitectura · Diseño interior · Modelado 3D · Renderizado</p>
+    <p><a href="https://wa.me/573105252177?text=Hola%20Jhoana%2C%20vi%20tu%20portafolio%20y%20quiero%20hablar%20de%20un%20proyecto." target="_blank" rel="noopener">+57 310 525 2177</a><br><a href="mailto:arquitectajhoana@gmail.com">arquitectajhoana@gmail.com</a></p>
   </div>
 
   <main id="contenido">
-    <section class="page-hero">
+    <section class="phero" data-dark>
+      <div class="phero-img" data-par><img src="assets/img/inity-01-1600.webp" srcset="assets/img/inity-01-800.webp 800w, assets/img/inity-01-1600.webp 1600w" sizes="100vw" width="1600" height="908" fetchpriority="high" alt="Inity: Recorrido central"></div>
+      <div class="hero-txt">
+        <p class="label" data-r>Del primer trazo a la imagen final</p>
+        <h1 class="caps ph-t" data-r>
+            <span class="ln"><span>Servicios</span></span>
+        </h1>
+      </div>
+      <div class="hero-side"><a class="cue" href="#servicios">Explorar<i aria-hidden="true"></i></a></div>
+    </section>
+    <section class="serv" id="servicios">
       <div class="wrap">
-        <p class="eyebrow" data-reveal>Servicios</p>
-        <h1 class="page-title" data-reveal>Del primer trazo<br>a la imagen final</h1>
-        <p class="page-lede" data-reveal>Quien diseña el espacio es quien lo modela y lo renderiza: un mismo criterio de principio a fin.</p>
+        <article class="serv-i">
+          <div class="serv-t"><p class="label" data-r>01</p><h2 class="caps h2" data-r>
+            <span class="ln"><span>Arquitectura</span></span>
+          </h2><p class="small" data-r>Adecuación de locales comerciales y de servicios, desde la distribución hasta la fachada.</p><ul data-r><li>Distribución y circulaciones</li><li>Diseño de fachada y aviso</li><li>Planos técnicos para obra</li></ul></div>
+          <div class="rv" data-r><div data-par><img src="assets/img/hogar-02-1600.webp" srcset="assets/img/hogar-02-800.webp 800w, assets/img/hogar-02-1600.webp 1600w" sizes="(min-width: 720px) 50vw, 92vw" width="1600" height="900" loading="lazy" decoding="async" alt="Farmacia Hogar: Fachada 24 horas"></div></div>
+        </article>
+        <article class="serv-i">
+          <div class="serv-t"><p class="label" data-r>02</p><h2 class="caps h2" data-r>
+            <span class="ln"><span>Diseño interior</span></span>
+          </h2><p class="small" data-r>Una atmósfera propia para cada marca, resuelta en forma, material y luz.</p><ul data-r><li>Concepto y referentes</li><li>Materiales y acabados</li><li>Mobiliario e iluminación</li></ul></div>
+          <div class="rv" data-r><div data-par><img src="assets/img/kaneli-06-1600.webp" srcset="assets/img/kaneli-06-800.webp 800w, assets/img/kaneli-06-1600.webp 1600w" sizes="(min-width: 720px) 50vw, 92vw" width="1600" height="900" loading="lazy" decoding="async" alt="Kaneli: Salón y nichos circulares"></div></div>
+        </article>
+        <article class="serv-i">
+          <div class="serv-t"><p class="label" data-r>03</p><h2 class="caps h2" data-r>
+            <span class="ln"><span>Modelado 3D</span></span>
+          </h2><p class="small" data-r>El proyecto completo en tres dimensiones para validar proporciones y recorridos antes de construir.</p><ul data-r><li>Modelo del espacio completo</li><li>Mobiliario a escala</li><li>Revisión de recorridos</li></ul></div>
+          <div class="rv" data-r><div data-par><img src="assets/img/natro-07-1600.webp" srcset="assets/img/natro-07-800.webp 800w, assets/img/natro-07-1600.webp 1500w" sizes="(min-width: 720px) 50vw, 92vw" width="1500" height="844" loading="lazy" decoding="async" alt="Natro: Almacenamiento integrado"></div></div>
+        </article>
+        <article class="serv-i">
+          <div class="serv-t"><p class="label" data-r>04</p><h2 class="caps h2" data-r>
+            <span class="ln"><span>Renderizado</span></span>
+          </h2><p class="small" data-r>Imágenes fotorrealistas para aprobar el diseño, presentar a socios o anunciar una apertura.</p><ul data-r><li>Vistas fotorrealistas</li><li>Imágenes para presentar y aprobar</li><li>Material para el lanzamiento</li></ul></div>
+          <div class="rv" data-r><div data-par><img src="assets/img/gabo-pr-01-1600.webp" srcset="assets/img/gabo-pr-01-800.webp 800w, assets/img/gabo-pr-01-1600.webp 1410w" sizes="(min-width: 720px) 50vw, 92vw" width="1410" height="794" loading="lazy" decoding="async" alt="Gabo Puerto Rico: Barra de cobre"></div></div>
+        </article>
       </div>
     </section>
-
-    <section class="services">
-      <div class="wrap">
-        <ol class="service-list">
-          <li class="service service--detail" data-reveal>
-            <span class="service-num">01</span>
-            <h3 class="service-name">Arquitectura</h3>
-            <div class="service-body"><p class="service-text">Adecuación de locales comerciales y de servicios, desde la distribución hasta la fachada.</p><ul class="service-items"><li>Distribución y circulaciones</li><li>Diseño de fachada y aviso</li><li>Planos técnicos para obra</li></ul></div>
-          </li>
-          <li class="service service--detail" data-reveal>
-            <span class="service-num">02</span>
-            <h3 class="service-name">Diseño interior</h3>
-            <div class="service-body"><p class="service-text">Una atmósfera propia para cada marca, resuelta en forma, material y luz.</p><ul class="service-items"><li>Concepto y referentes</li><li>Paleta de materiales y acabados</li><li>Mobiliario e iluminación</li></ul></div>
-          </li>
-          <li class="service service--detail" data-reveal>
-            <span class="service-num">03</span>
-            <h3 class="service-name">Modelado 3D</h3>
-            <div class="service-body"><p class="service-text">El proyecto completo en tres dimensiones para validar proporciones y recorridos antes de construir.</p><ul class="service-items"><li>Modelo del espacio completo</li><li>Mobiliario a escala</li><li>Revisión de proporciones y recorridos</li></ul></div>
-          </li>
-          <li class="service service--detail" data-reveal>
-            <span class="service-num">04</span>
-            <h3 class="service-name">Renderizado</h3>
-            <div class="service-body"><p class="service-text">Imágenes fotorrealistas para aprobar el diseño, presentar a socios o anunciar una apertura.</p><ul class="service-items"><li>Vistas fotorrealistas del espacio</li><li>Imágenes para presentar y aprobar</li><li>Material para el lanzamiento de la marca</li></ul></div>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="technical" id="tecnica">
-      <div class="wrap technical-grid">
-        <div class="technical-copy">
-          <p class="eyebrow" data-reveal>Documentación técnica</p>
-          <h2 class="display display--sm" data-reveal>El render convence.<br>El plano construye.</h2>
-          <p data-reveal>Como en Farmacia Hogar, el diseño se acompaña de planos de fachada, cortes y especificación de materiales y acabados, para que la obra ejecute exactamente lo que el cliente aprobó.</p>
-          <button class="project-link" type="button" data-open="hogar" data-index="14" data-reveal>Ver planos <span>Farmacia Hogar</span></button>
-        </div>
-        <div class="technical-sheets">
-          <a class="sheet sheet--1" href="assets/img/hogar-15-1600.webp" data-open="hogar" data-index="14" data-cursor-view data-reveal>
-            <img src="assets/img/hogar-15-1600.webp" srcset="assets/img/hogar-15-800.webp 800w, assets/img/hogar-15-1600.webp 1273w" sizes="(min-width: 960px) 45vw, 100vw" width="1273" height="716" loading="lazy" decoding="async" alt="Plano de fachada acotada de Farmacia Hogar con notas de acabados">
-          </a>
-          <a class="sheet sheet--2" href="assets/img/hogar-16-1600.webp" data-open="hogar" data-index="15" data-cursor-view data-reveal>
-            <img src="assets/img/hogar-16-1600.webp" srcset="assets/img/hogar-16-800.webp 800w, assets/img/hogar-16-1600.webp 1264w" sizes="(min-width: 960px) 32vw, 90vw" width="1264" height="705" loading="lazy" decoding="async" alt="Corte interior de Farmacia Hogar con paleta de materiales: madera clara, madera oscura y microcemento">
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="spaces">
-      <div class="wrap">
-        <header class="section-head">
-          <p class="eyebrow" data-reveal>Tipos de espacio</p>
-          <h2 class="display" data-reveal>Para quién<br>diseña</h2>
-          <p class="section-lede" data-reveal>Cada categoría enlaza a un proyecto del portafolio.</p>
-        </header>
-        <ul class="space-list" data-reveal>
-          <li><a href="portafolio.html#sala-gabo-pr">Restaurantes y cafés<span>Ver ejemplo</span></a></li>
-          <li><a href="portafolio.html#sala-kaneli">Panaderías<span>Ver ejemplo</span></a></li>
-          <li><a href="portafolio.html#sala-inity">Retail y tecnología<span>Ver ejemplo</span></a></li>
-          <li><a href="portafolio.html#sala-estetica">Salud y estética<span>Ver ejemplo</span></a></li>
-          <li><a href="portafolio.html#sala-natro">Bienestar y pilates<span>Ver ejemplo</span></a></li>
-          <li><a href="portafolio.html#sala-beret">Boutiques de moda<span>Ver ejemplo</span></a></li>
-          <li><a href="portafolio.html#sala-hogar">Farmacias<span>Ver ejemplo</span></a></li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="cta-band">
-      <div class="wrap cta-band-inner">
-        <h2 class="cta-band-title" data-reveal>Hablemos de tu<br>próximo espacio.</h2>
-        <p data-reveal>Diseño interior, modelado 3D y renderizado para comercios en apertura o renovación.</p>
-        <div class="cta-band-actions" data-reveal>
-          <a class="btn btn--brass" href="https://wa.me/573105252177?text=Hola%20Jhoana%2C%20vi%20tu%20portafolio%20y%20quiero%20hablar%20de%20un%20proyecto." target="_blank" rel="noopener">Escribir por WhatsApp</a>
-          <a class="btn btn--line" href="contacto.html">Ver contacto</a>
+    <section class="plans">
+      <div class="wrap plans-g">
+        <div><p class="label" data-r>Documentación técnica</p><h2 class="caps h2" data-r>
+            <span class="ln"><span>El render convence.</span></span>
+            <span class="ln"><span><em>El plano construye.</em></span></span>
+        </h2><p class="small" data-r>En Farmacia Hogar, el diseño se acompañó de fachada acotada, cortes y especificación de materiales, para que la obra ejecutara lo aprobado.</p><button class="pill" type="button" data-open="hogar" data-i="14" data-r>Ver los planos</button></div>
+        <div class="plans-i">
+          <a href="proyecto-hogar.html" data-open="hogar" data-i="14" aria-label="Ampliar plano de fachada" data-r><img src="assets/img/hogar-15-1600.webp" srcset="assets/img/hogar-15-800.webp 800w, assets/img/hogar-15-1600.webp 1273w" sizes="(min-width: 720px) 45vw, 92vw" width="1273" height="716" loading="lazy" decoding="async" alt="Farmacia Hogar: Plano de fachada"></a>
+          <a href="proyecto-hogar.html" data-open="hogar" data-i="15" aria-label="Ampliar corte y materiales" data-r><img src="assets/img/hogar-16-1600.webp" srcset="assets/img/hogar-16-800.webp 800w, assets/img/hogar-16-1600.webp 1264w" sizes="(min-width: 720px) 34vw, 70vw" width="1264" height="705" loading="lazy" decoding="async" alt="Farmacia Hogar: Corte y materiales"></a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
+  <section class="talk" data-dark aria-labelledby="talk-t">
+    <div class="talk-bg" aria-hidden="true"><img src="assets/img/gabo-envigado-03-1600.webp" srcset="assets/img/gabo-envigado-03-800.webp 800w, assets/img/gabo-envigado-03-1600.webp 1500w" sizes="100vw" width="1500" height="844" loading="lazy" decoding="async" alt=""></div>
     <div class="wrap">
-      <div class="footer-mark">
-        <svg class="footer-mono" aria-hidden="true"><use href="#mono"/></svg>
-        <p class="footer-name">Jhoana Osorio</p>
-        <p class="footer-script" aria-hidden="true">Arquitecta</p>
+      <p class="label" data-r>Contacto</p>
+      <div class="talk-top">
+        <h2 class="talk-title" id="talk-t" data-r><a href="contacto.html">Hablemos <em>de tu espacio</em> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M7 4h13v13" fill="none" stroke="currentColor" stroke-width="1"/></svg></a></h2>
+        <p class="talk-text" data-r>Restaurantes, cafés, boutiques, consultorios y comercios: cuéntale a Jhoana qué local tienes y en qué etapa está.</p>
       </div>
-      <div class="footer-row">
-        <p>Arquitectura · Diseño interior · Modelado 3D · Renderizado</p>
-        <nav aria-label="Pie de página">
-          <a href="index.html">Inicio</a>
-          <a href="portafolio.html">Portafolio</a>
-          <a href="estudio.html">Estudio</a>
-          <a href="servicios.html">Servicios</a>
-          <a href="contacto.html">Contacto</a>
-        </nav>
-        <p class="footer-contact"><a href="https://wa.me/573105252177" target="_blank" rel="noopener">+57 310 525 2177</a><a href="mailto:arquitectajhoana@gmail.com">arquitectajhoana@gmail.com</a></p>
-        <p>© 2026 Jhoana Marcela Osorio Rodríguez</p>
+      <div class="talk-cols" data-r>
+        <div><p class="label">Proyectos nuevos</p><p><a href="mailto:arquitectajhoana@gmail.com">arquitectajhoana@gmail.com</a><br><a href="https://wa.me/573105252177?text=Hola%20Jhoana%2C%20vi%20tu%20portafolio%20y%20quiero%20hablar%20de%20un%20proyecto." target="_blank" rel="noopener">+57 310 525 2177</a></p></div>
+        <div><p class="label">Proyectos en</p><p>Colombia<br>Puerto Rico</p></div>
+        <div><p class="label">Disciplinas</p><p>Arquitectura · Diseño interior<br>Modelado 3D · Renderizado</p></div>
+        <a class="pill" href="https://wa.me/573105252177?text=Hola%20Jhoana%2C%20vi%20tu%20portafolio%20y%20quiero%20hablar%20de%20un%20proyecto." target="_blank" rel="noopener">Escribir por WhatsApp</a>
       </div>
     </div>
+  </section>
+
+  <footer class="ft" data-dark>
+    <a class="logo" href="index.html" aria-label="Inicio"><span class="logo-a">Jhoana Rodriguez</span><span class="logo-b">Arquitecta</span></a>
+    <nav aria-label="Pie de página">
+      <a href="index.html">Inicio</a>
+      <a href="estudio.html">Estudio</a>
+      <a href="portafolio.html">Proyectos</a>
+      <a href="servicios.html" aria-current=page>Servicios</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+    <p>© 2026 Jhoana Marcela Osorio Rodríguez</p>
   </footer>
 
-  <div class="curtain" data-curtain aria-hidden="true"></div>
-  <dialog class="lightbox" data-lightbox aria-labelledby="lb-name">
+  <dialog class="lb" data-lb aria-labelledby="lb-name" data-lenis-prevent>
     <div class="lb-bar">
-      <p class="lb-title"><span class="lb-num" data-lb-num></span><span id="lb-name" data-lb-name></span><em data-lb-type></em></p>
-      <p class="lb-count" aria-live="polite"><span data-lb-current>01</span> / <span data-lb-total>01</span></p>
-      <button class="lb-close" type="button" data-lb-close>Cerrar</button>
+      <p id="lb-name" data-lb-name></p>
+      <p aria-live="polite"><span data-lb-i>01</span> / <span data-lb-n>01</span></p>
+      <button type="button" data-lb-close>Cerrar</button>
     </div>
     <div class="lb-track" data-lb-track tabindex="0" aria-label="Imágenes del proyecto"></div>
-    <button class="lb-arrow lb-prev" type="button" data-lb-prev aria-label="Imagen anterior">
-      <svg viewBox="0 0 40 12" aria-hidden="true"><path d="M40 6H2M7 1 2 6l5 5" fill="none" stroke="currentColor"/></svg>
-    </button>
-    <button class="lb-arrow lb-next" type="button" data-lb-next aria-label="Imagen siguiente">
-      <svg viewBox="0 0 40 12" aria-hidden="true"><path d="M0 6h38M33 1l5 5-5 5" fill="none" stroke="currentColor"/></svg>
-    </button>
-    <div class="lb-thumbs" data-lb-thumbs></div>
+    <button class="lb-arrow lb-prev" type="button" data-lb-prev aria-label="Imagen anterior">←</button>
+    <button class="lb-arrow lb-next" type="button" data-lb-next aria-label="Imagen siguiente">→</button>
   </dialog>
 </body>
 </html>

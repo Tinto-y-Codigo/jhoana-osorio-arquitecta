@@ -1,542 +1,394 @@
 (function () {
   "use strict";
-  /* Jhoana Osorio · Arquitecta — main.js
-     Script clásico (IIFE). El contenido vive en el HTML; aquí solo se enriquece. */
+  /* Jhoana Rodríguez · Arquitecta. El contenido vive en el HTML; aquí solo está el movimiento. */
 
   const data = window.__BRAND__ || {};
-  const $  = (sel, scope) => (scope || document).querySelector(sel);
-  const $$ = (sel, scope) => Array.from((scope || document).querySelectorAll(sel));
+  const root = document.documentElement;
+  const $ = (s, c) => (c || document).querySelector(s);
+  const $$ = (s, c) => Array.from((c || document).querySelectorAll(s));
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const fineHover = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const hover = matchMedia("(hover: hover) and (pointer: fine)").matches;
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const pad = (n) => String(n).padStart(2, "0");
-  const escHTML = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) =>
-    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const safe = (fn) => { try { fn(); } catch (e) { console.warn(fn.name, e); } };
 
-  function safe(fn, name) {
-    try { fn(); } catch (e) { console.warn("[" + name + "]", e); }
+  let lenis = null;
+  const lock = (on) => {
+    root.style.overflow = on ? "hidden" : "";
+    if (lenis) lenis[on ? "stop" : "start"]();
+  };
+
+  /* ---------- Un solo motor de scroll: cada efecto registra su función ---------- */
+  const effects = [];
+  let queued = false;
+  function run() {
+    queued = false;
+    const vh = window.innerHeight;
+    effects.forEach((fn) => fn(vh));
+  }
+  function request() { if (!queued) { queued = true; requestAnimationFrame(run); } }
+  const near = (r, vh) => r.bottom > -vh * 0.3 && r.top < vh * 1.3;
+
+  function initScroll() {
+    if (window.Lenis && hover && !reduced) {
+      lenis = new window.Lenis({ lerp: 0.1 });
+      const loop = (t) => { lenis.raf(t); requestAnimationFrame(loop); };
+      requestAnimationFrame(loop);
+    }
+    window.addEventListener("scroll", request, { passive: true });
+    window.addEventListener("resize", request);
+    window.addEventListener("load", request);
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest('a[href^="#"]');
+      const t = a && a.hash.length > 1 && $(a.hash);
+      if (!t) return;
+      e.preventDefault();
+      if (lenis) lenis.scrollTo(t, { duration: 1.6 });
+      else t.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+    });
   }
 
-  /* ---------- Entrada (20 s): monograma, fotos de la galería y el arco que se cierra sobre el inicio ---------- */
-  const INTRO = { photos: 2400, each: 1500, arch: 17400, end: 20000 };
-  const INTRO_SHOTS = [   // [proyecto, foto, encuadre en pantallas verticales]
-    ["kaneli", 0, "50% 50%"], ["inity", 0, "62% 50%"], ["gabo-pr", 3, "45% 50%"], ["estetica", 0, "55% 50%"],
-    ["natro", 0, "60% 50%"], ["beret", 0, "72% 50%"], ["gabo-envigado", 0, "50% 50%"], ["hogar", 0, "20% 50%"],
-    ["kaneli", 3, "32% 50%"], ["gabo-pr", 0, "50% 50%"],
-  ];
-  const heroArch = { hold: null, release: null };   // lo llena initHero
-
-  function initSplash() {
-    const splash = $("[data-splash]");
-    if (!splash) return;
-    if (document.documentElement.classList.contains("no-splash")) { splash.remove(); return; }
-
-    const stage = $("[data-intro-stage]", splash);
-    const cap = $("[data-intro-cap]", splash);
-    const skip = $("[data-intro-skip]", splash);
-    const behind = $$("body > main, body > footer, body > .nav, body > .skip-link");
-    const timers = [];
-    const at = (ms, fn) => timers.push(setTimeout(() => safe(fn, "intro"), ms));
+  /* ---------- Entrada con el logo, una vez por visita ---------- */
+  function initIntro() {
+    const intro = $("[data-intro]");
+    const seen = !intro || root.classList.contains("seen");
+    const reveal = () => { root.classList.add("go"); initReveal(); };
+    if (seen) { if (intro) intro.remove(); reveal(); return; }
+    lock(true);
     let done = false;
-
-    const slides = INTRO_SHOTS.map(([slug, n, pos]) => {
-      const p = (data.projects || {})[slug];
-      const img = p && p.images[n];
-      if (!img) return null;
-      const el = document.createElement("div");
-      el.className = "intro-slide";
-      el.style.setProperty("--pos", pos);
-      el.innerHTML = '<img alt="" decoding="sync" sizes="(max-aspect-ratio: 16/9) 178vh, 100vw" srcset="' +
-        escHTML(img.src) + "-800.webp 800w, " + escHTML(img.src) + "-1600.webp " + img.w + 'w">';
-      stage.appendChild(el);
-      const s = { el, p, ready: false };
-      $("img", el).decode().then(() => { s.ready = true; }, () => {});   // decodificada antes de mostrarse: sin fotogramas negros
-      return s;
-    }).filter(Boolean);
-
-    const finish = () => {
+    const end = () => {
       if (done) return;
       done = true;
-      timers.forEach(clearTimeout);
-      splash.classList.add("is-out");
-      behind.forEach((el) => { el.inert = false; });
-      document.documentElement.style.overflow = "";
-      document.removeEventListener("keydown", onKey);
-      if (heroArch.release) heroArch.release();
-      setTimeout(() => splash.remove(), 1000);
+      try { sessionStorage.setItem("jr-intro", "1"); } catch (_) {}
+      intro.classList.add("is-out");
+      lock(false);
+      setTimeout(reveal, 450);
+      setTimeout(() => intro.remove(), 1300);
     };
-    const onKey = (e) => { if (e.key === "Escape") finish(); };
-
-    splash.classList.add("is-playing");
-    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-    window.scrollTo({ top: 0, behavior: "auto" });
-    document.documentElement.style.overflow = "hidden";
-    behind.forEach((el) => { el.inert = true; });
-    document.addEventListener("keydown", onKey);
-    skip.addEventListener("click", finish);
-
-    slides.forEach((s, i) => at(INTRO.photos + i * INTRO.each, () => {
-      if (!s.ready) return;   // conexión lenta: se queda la foto anterior
-      s.el.style.zIndex = i + 1;
-      s.el.classList.add("is-on");
-      splash.classList.add("is-photos");
-      at(300, () => {   // el nombre cambia cuando la foto ya cubre la anterior
-        $("strong", cap).textContent = s.p.name;
-        $("span", cap).textContent = s.p.type + " · " + s.p.year;
-      });
-    }));
-    at(INTRO.arch - 200, () => { if (heroArch.hold) heroArch.hold(); });
-    at(INTRO.arch, () => {
-      splash.classList.add("is-out");
-      if (heroArch.release) heroArch.release(INTRO.end - INTRO.arch);
-    });
-    at(INTRO.end, finish);
+    $("[data-intro-skip]", intro).addEventListener("click", end);
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") end(); }, { once: true });
+    setTimeout(end, 2600);
   }
 
-  /* ---------- Nav: sólida al bajar + menú móvil ---------- */
-  function initNav() {
-    const nav = $("[data-nav]");
-    const toggle = $("[data-menu-toggle]");
-    const menu = $("[data-menu]");
-    if (!nav) return;
-
-    const onScroll = () => nav.classList.toggle("is-solid", window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-
-    if (!toggle || !menu) return;
-    const label = $(".nav-toggle-label", toggle);
-    const setOpen = (open) => {
-      menu.hidden = !open;
-      toggle.setAttribute("aria-expanded", String(open));
-      nav.classList.toggle("is-menu-open", open);
-      document.documentElement.style.overflow = open ? "hidden" : "";
-      if (label) label.textContent = open ? "Cerrar" : "Menú";
-    };
-    toggle.addEventListener("click", () => setOpen(menu.hidden));
-    menu.addEventListener("click", (e) => { if (e.target.closest("a")) setOpen(false); });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !menu.hidden) setOpen(false); });
-    matchMedia("(min-width: 960px)").addEventListener("change", (m) => { if (m.matches) setOpen(false); });
-  }
-
-  /* ---------- Hero: el arco se abre hasta llenar la pantalla ---------- */
-  function initHero() {
-    const hero = $("[data-hero]");
-    if (!hero) return;
-    hero.classList.add("is-armed");
-
-    const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
-    let target = 0, current = 0, raf = 0, held = false;
-
-    // La entrada termina con la foto a pantalla completa y el arco cerrándose hasta su sitio
-    heroArch.hold = () => { held = true; hero.style.setProperty("--p", "1"); };
-    heroArch.release = (ms) => {
-      if (!held) return;
-      if (!ms) { held = false; current = 0; hero.style.setProperty("--p", "0"); measure(); return; }
-      const t0 = performance.now();
-      const close = (now) => {
-        if (!held) return;
-        const t = clamp((now - t0) / ms, 0, 1);
-        hero.style.setProperty("--p", (1 - ease(clamp((t - 0.2) / 0.8, 0, 1))).toFixed(4));
-        if (t < 1) requestAnimationFrame(close);
-        else { held = false; measure(); }
-      };
-      requestAnimationFrame(close);
-    };
-
-    const tick = () => {
-      if (held) { raf = 0; return; }
-      current += (target - current) * 0.14;
-      if (Math.abs(target - current) < 0.0004) current = target;
-      hero.style.setProperty("--p", ease(current).toFixed(4));
-      raf = current !== target ? requestAnimationFrame(tick) : 0;
-    };
-    const measure = () => {
-      const rect = hero.getBoundingClientRect();
-      const distance = Math.max(1, hero.offsetHeight - window.innerHeight);
-      target = clamp(-rect.top / (distance * 0.8), 0, 1);
-      if (!raf) raf = requestAnimationFrame(tick);
-    };
-    measure();
-    window.addEventListener("scroll", measure, { passive: true });
-    window.addEventListener("resize", measure);
-  }
-
-  /* ---------- Reveals (umbral bajo + red de seguridad a los 6 s) ---------- */
-  function initReveals() {
-    const items = $$("[data-reveal]");
-    if (!items.length) return;
-    if (!("IntersectionObserver" in window)) {
-      items.forEach((el) => el.classList.add("is-revealed"));
-      return;
-    }
-    const io = new IntersectionObserver((entries) => {
-      const visible = entries.filter((e) => e.isIntersecting)
-        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left);
-      visible.forEach((e, i) => {
-        e.target.style.setProperty("--d", Math.min(i * 0.08, 0.4) + "s");
-        e.target.classList.add("is-revealed");
+  /* ---------- Títulos por líneas e imágenes que se descubren ---------- */
+  function initReveal() {
+    const io = new IntersectionObserver((es) => {
+      es.forEach((e) => {
+        if (!e.isIntersecting) return;
+        waiting.get(e.target).forEach((el) => el.classList.add("on"));
         io.unobserve(e.target);
       });
-    }, { threshold: 0.01, rootMargin: "0px 0px -6% 0px" });
-    items.forEach((el) => io.observe(el));
-
-    setTimeout(() => {
-      $$("[data-reveal]:not(.is-revealed)").forEach((el) => {
-        if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add("is-revealed");
-      });
-    }, 6000);
+    }, { threshold: 0.01, rootMargin: "0px 0px -8% 0px" });
+    // una foto tapada por su propio recorte no cuenta como visible: se vigila la caja que la contiene
+    const waiting = new Map();
+    $$("[data-r]").forEach((el) => {
+      const box = el.classList.contains("rv") ? el.parentElement : el;
+      if (!waiting.has(box)) waiting.set(box, []);
+      waiting.get(box).push(el);
+    });
+    waiting.forEach((_, box) => io.observe(box));
   }
 
-  /* ---------- Cursor: un anillo de latón que se vuelve «Ver» sobre las imágenes ---------- */
-  function initCursor() {
-    const cursor = $("[data-cursor]");
-    if (!cursor || !fineHover) return;
-    const ring = $(".cursor-ring", cursor);
-    let x = 0, y = 0, rx = 0, ry = 0, ready = false, raf = 0;
-
-    const loop = () => {
-      rx += (x - rx) * 0.2;
-      ry += (y - ry) * 0.2;
-      ring.style.transform = "translate3d(" + rx.toFixed(1) + "px," + ry.toFixed(1) + "px,0)";
-      raf = Math.abs(x - rx) + Math.abs(y - ry) > 0.2 ? requestAnimationFrame(loop) : 0;
+  /* ---------- Encabezado y menú ---------- */
+  function initHeader() {
+    const hd = $("[data-hd]"), btn = $("[data-menu-btn]"), menu = $("[data-menu]");
+    let last = 0;
+    const show = (on) => { hd.classList.toggle("is-hidden", !on); document.body.classList.toggle("hd-shown", on); };
+    show(true);
+    effects.push(() => {
+      const y = window.scrollY;
+      hd.classList.toggle("at-top", y < 40);
+      if (Math.abs(y - last) < 6) return;
+      if (menu.hidden) show(y < last || y < 120);
+      last = y;
+    });
+    hd.addEventListener("focusin", () => show(true));
+    const set = (open) => {
+      menu.hidden = !open;
+      btn.textContent = open ? "Cerrar" : "Menú";
+      btn.setAttribute("aria-expanded", String(open));
+      hd.classList.toggle("is-open", open);
+      lock(open);
     };
-    window.addEventListener("mousemove", (e) => {
-      x = e.clientX; y = e.clientY;
-      if (!ready) {
-        ready = true; rx = x; ry = y;
-        cursor.classList.add("is-ready");
-      }
-      cursor.classList.remove("is-hidden");
-      if (!raf) raf = requestAnimationFrame(loop);
-    }, { passive: true });
+    btn.addEventListener("click", () => set(menu.hidden));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !menu.hidden) { set(false); btn.focus(); } });
+    matchMedia("(min-width: 960px)").addEventListener("change", (m) => { if (m.matches && !menu.hidden) set(false); });
+  }
 
-    document.addEventListener("mouseover", (e) => {
-      const t = e.target.closest("[data-cursor-view]");
-      if (t && !t.contains(e.relatedTarget)) cursor.classList.add("is-view");
-    });
-    document.addEventListener("mouseout", (e) => {
-      const t = e.target.closest("[data-cursor-view]");
-      if (t && !t.contains(e.relatedTarget)) cursor.classList.remove("is-view");
-      if (!e.relatedTarget) cursor.classList.add("is-hidden");
+  /* ---------- El fondo pasa de hueso a carbón según la sección ---------- */
+  function initTone() {
+    const secs = $$("main > *, .talk, .ft");
+    effects.push((vh) => {
+      const mid = vh * 0.55;
+      const cur = secs.find((s) => { const r = s.getBoundingClientRect(); return r.top <= mid && r.bottom > mid; });
+      if (cur) document.body.classList.toggle("is-dark", cur.hasAttribute("data-dark"));
     });
   }
 
-  /* ---------- Galería de proyecto con cortina ---------- */
-  function initLightbox() {
-    const dialog = $("[data-lightbox]");
-    const curtain = $("[data-curtain]");
-    const projects = data.projects || {};
-    if (!dialog || typeof dialog.showModal !== "function") return;
-
-    const track = $("[data-lb-track]", dialog);
-    const thumbs = $("[data-lb-thumbs]", dialog);
-    const elNum = $("[data-lb-num]", dialog);
-    const elName = $("[data-lb-name]", dialog);
-    const elType = $("[data-lb-type]", dialog);
-    const elCurrent = $("[data-lb-current]", dialog);
-    const elTotal = $("[data-lb-total]", dialog);
-    const btnPrev = $("[data-lb-prev]", dialog);
-    const btnNext = $("[data-lb-next]", dialog);
-    const cursor = $("[data-cursor]");
-
-    let slug = null, index = 0, total = 0, busy = false;
-
-    const srcset = (img) => img.src + "-800.webp 800w, " + img.src + "-1600.webp " + img.w + "w";
-
-    function build(key) {
-      const p = projects[key];
-      if (!p) return false;
-      if (slug === key && track.children.length > 0) return true;   // idempotente
-      slug = key;
-      total = p.images.length;
-      elNum.textContent = p.num;
-      elName.textContent = p.name;
-      elType.textContent = p.type + " · " + p.year;
-      elTotal.textContent = pad(total);
-      track.innerHTML = p.images.map((img, i) =>
-        '<figure class="lb-slide" role="group" aria-roledescription="imagen" aria-label="' + (i + 1) + " de " + total + '">' +
-          '<img src="' + escHTML(img.src) + '-1600.webp" srcset="' + escHTML(srcset(img)) + '" sizes="92vw"' +
-          ' width="' + img.w + '" height="' + img.h + '" alt="' + escHTML(img.alt) + '" decoding="async" loading="lazy">' +
-          (img.title ? '<figcaption class="lb-cap">' + escHTML(img.title) + "</figcaption>" : "") +
-        "</figure>").join("");
-      thumbs.innerHTML = p.images.map((img, i) =>
-        '<button class="lb-thumb" type="button" data-lb-go="' + i + '" aria-label="Ir a la imagen ' + (i + 1) + '">' +
-          '<img src="' + escHTML(img.src) + '-240.webp" alt="" decoding="async">' +
-        "</button>").join("");
-      return true;
-    }
-
-    function eagerAround(i) {
-      $$(".lb-slide img", track).forEach((img, k) => { if (Math.abs(k - i) <= 1) img.loading = "eager"; });
-    }
-
-    function sync(i) {
-      index = clamp(i, 0, total - 1);
-      elCurrent.textContent = pad(index + 1);
-      btnPrev.disabled = index === 0;
-      btnNext.disabled = index === total - 1;
-      $$(".lb-thumb", thumbs).forEach((t, k) => t.setAttribute("aria-current", String(k === index)));
-      const active = thumbs.children[index];
-      if (active) {
-        const left = active.offsetLeft - (thumbs.clientWidth - active.offsetWidth) / 2;
-        thumbs.scrollTo({ left: left, behavior: reduced ? "auto" : "smooth" });
-      }
-      eagerAround(index);
-    }
-
-    function go(i, instant) {
-      const k = clamp(i, 0, total - 1);
-      track.scrollTo({ left: k * track.clientWidth, behavior: instant || reduced ? "auto" : "smooth" });
-      sync(k);
-    }
-
-    function open(key, start) {
-      if (busy || !build(key)) return;
-      busy = true;
-      const show = () => {
-        dialog.showModal();
-        document.documentElement.style.overflow = "hidden";
-        go(start || 0, true);
-        track.focus({ preventScroll: true });
-        if (curtain) curtain.classList.remove("is-in");
-        if (cursor) cursor.classList.add("is-hidden");
-        busy = false;
-      };
-      if (curtain && !reduced) {
-        curtain.classList.remove("is-out", "is-cover");
-        void curtain.offsetWidth;
-        curtain.classList.add("is-in");
-        setTimeout(show, 560);
-      } else {
-        show();
-      }
-    }
-
-    function close() {
-      if (!dialog.open) return;
-      if (curtain && !reduced) {
-        curtain.classList.add("is-cover");
-        dialog.close();
-        requestAnimationFrame(() => requestAnimationFrame(() => {
-          curtain.classList.remove("is-cover");
-          curtain.classList.add("is-out");
-          setTimeout(() => curtain.classList.remove("is-out"), 750);
-        }));
-      } else {
-        dialog.close();
-      }
-    }
-
-    dialog.addEventListener("close", () => { document.documentElement.style.overflow = ""; });
-    dialog.addEventListener("cancel", (e) => { e.preventDefault(); close(); });
-    $("[data-lb-close]", dialog).addEventListener("click", close);
-    btnPrev.addEventListener("click", () => go(index - 1));
-    btnNext.addEventListener("click", () => go(index + 1));
-    thumbs.addEventListener("click", (e) => {
-      const b = e.target.closest("[data-lb-go]");
-      if (b) go(Number(b.dataset.lbGo));
+  /* ---------- Paralaje, desplazamientos y texto que se enciende ---------- */
+  function initMotion() {
+    const fills = $$("[data-fill]").map((el) => {
+      el.setAttribute("aria-label", el.textContent);
+      el.setAttribute("role", "text");
+      el.innerHTML = el.textContent.trim().split(/\s+/).map((w) => '<span class="w" aria-hidden="true">' + esc(w) + "</span>").join(" ");
+      return { el, words: $$(".w", el) };
     });
-    dialog.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowRight") { e.preventDefault(); go(index + 1); }
-      if (e.key === "ArrowLeft") { e.preventDefault(); go(index - 1); }
-    });
-
-    let scrollTimer = 0;
-    track.addEventListener("scroll", () => {
-      clearTimeout(scrollTimer);
-      scrollTimer = setTimeout(() => {
-        const i = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
-        if (i !== index) sync(i);
-      }, 60);
-    }, { passive: true });
-    window.addEventListener("resize", () => { if (dialog.open) go(index, true); });
-
-    document.addEventListener("click", (e) => {
-      const trigger = e.target.closest("[data-open]");
-      if (!trigger || !projects[trigger.dataset.open]) return;
-      e.preventDefault();
-      open(trigger.dataset.open, Number(trigger.dataset.index || 0));
-    });
-  }
-
-  /* ---------- Contacto: muestra los canales que estén configurados ---------- */
-  function initContact() {
-    const c = data.contact || {};
-    const links = {
-      whatsapp: c.whatsapp ? { href: "https://wa.me/" + String(c.whatsapp).replace(/\D/g, ""), text: c.whatsapp } : null,
-      email: c.email ? { href: "mailto:" + c.email, text: c.email } : null,
-      instagram: c.instagram ? { href: "https://instagram.com/" + String(c.instagram).replace(/^@/, ""), text: "@" + String(c.instagram).replace(/^@/, "") } : null,
-    };
-    $$("[data-channel]").forEach((a) => {
-      const info = links[a.dataset.channel];
-      const li = a.closest("li");
-      if (!info || !li || a.getAttribute("href")) return;   // el HTML manda si ya está escrito
-      a.href = info.href;
-      if (a.dataset.channel !== "email") { a.target = "_blank"; a.rel = "noopener"; }
-      $("strong", a).textContent = info.text;
-      li.hidden = false;
-    });
-  }
-
-  /* ---------- Portafolio: cada sala es un muro que se recorre con el scroll ---------- */
-  function initGallery() {
-    const salas = $$("[data-sala]");
-    if (!salas.length) return;
-    document.documentElement.classList.add("has-gallery");
-
-    const hud = $("[data-hud]");
-    const hudNum = $("[data-hud-num]");
-    const hudName = $("[data-hud-name]");
-    const hudCount = $("[data-hud-count]");
-    const hudBar = $("[data-hud-bar]");
-    const smooth = (t) => t * t * (3 - 2 * t);
-    const SPEED = 1.25;   // el muro avanza un poco más rápido que el dedo/la rueda
-
-    const rooms = salas.map((sala, i) => ({
-      sala, i,
-      track: $(".sala-track", sala),
-      mark: $(".sala-mark", sala),
-      arts: $$(".art", sala),
-      centers: [], dist: 0, top: 0, run: 0, x: 0,
+    effects.push((vh) => fills.forEach(({ el, words }) => {
+      const r = el.getBoundingClientRect();
+      if (!near(r, vh)) return;
+      const p = clamp((vh * 0.88 - r.top) / (r.height + vh * 0.38), 0, 1);
+      words.forEach((w, i) => w.classList.toggle("on", i < p * words.length));
     }));
-    let raf = 0, current = -1;
-
-    function measure() {
-      const vw = window.innerWidth, vh = window.innerHeight;
-      rooms.forEach((r) => {
-        r.dist = Math.max(0, r.track.scrollWidth - vw);
-        r.run = r.dist / SPEED;
-        r.sala.style.height = Math.round(r.run + vh) + "px";
-        r.centers = r.arts.map((a) => a.offsetLeft + a.offsetWidth / 2);
+    if (reduced) return;
+    const pars = $$("[data-par]");
+    const shifts = $$("[data-x]");
+    const floats = $$("[data-speed]");
+    effects.push((vh) => {
+      pars.forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (near(r, vh)) el.style.setProperty("--py", clamp((vh - r.top) / (vh + r.height), 0, 1).toFixed(3));
       });
-      rooms.forEach((r) => { r.top = r.sala.getBoundingClientRect().top + window.scrollY; });
+      shifts.forEach((el) => {
+        const r = el.parentElement.getBoundingClientRect();
+        if (near(r, vh)) el.style.setProperty("--sx", (((r.top + r.height / 2) / vh - 0.5) * -el.dataset.x).toFixed(2) + "vw");
+      });
+      floats.forEach((el) => {
+        const r = el.parentElement.getBoundingClientRect();
+        if (near(r, vh)) el.style.setProperty("--fy", ((r.top + r.height / 2 - vh / 2) * el.dataset.speed).toFixed(1) + "px");
+      });
+    });
+  }
+
+  /* ---------- Proyectos que se apilan: el de abajo se aleja y se oscurece ---------- */
+  function initPanels() {
+    const panels = $$("[data-panel]");
+    effects.push((vh) => panels.forEach((p, i) => {
+      const next = panels[i + 1];
+      if (next) p.style.setProperty("--o", clamp(1 - next.getBoundingClientRect().top / vh, 0, 1).toFixed(3));
+    }));
+  }
+
+  /* ---------- Cifras que ruedan ---------- */
+  function initCounts() {
+    const box = $("[data-counts]");
+    if (!box || reduced) return;
+    $$("[data-count]", box).forEach((el) => {
+      el.setAttribute("aria-label", el.dataset.count);
+      el.setAttribute("role", "text");
+      el.innerHTML = el.dataset.count.split("").map((d, k) => {
+        const n = 10 * (k + 1) + Number(d);
+        const col = Array.from({ length: n + 1 }, (_, i) => "<i>" + (i % 10) + "</i>").join("");
+        return '<span class="roll" aria-hidden="true"><span data-n="' + n + '" style="transition-delay:' + k * 0.1 + 's">' + col + "</span></span>";
+      }).join("");
+    });
+    const fit = () => $$(".roll", box).forEach((r) => {   // cada cifra ocupa su propio ancho
+      const last = r.firstChild.lastChild;
+      last.style.display = "inline-block";
+      r.style.width = last.getBoundingClientRect().width + "px";
+      last.style.display = "";
+    });
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(fit);
+    window.addEventListener("resize", fit);
+    const io = new IntersectionObserver((es) => {
+      if (!es.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      $$("[data-n]", box).forEach((c) => { c.style.transform = "translateY(-" + c.dataset.n + "em)"; });
+    }, { threshold: 0.3 });
+    io.observe(box);
+  }
+
+  /* ---------- «Lo que diseño» se abre y deja entrar la lista ---------- */
+  function initSkills() {
+    const sec = $("[data-skills]");
+    if (!sec) return;
+    const links = $$("[data-skill]", sec), bgs = $$("[data-bg]", sec);
+    const pick = (c) => {
+      links.forEach((a) => a.classList.toggle("on", a.dataset.skill === c));
+      bgs.forEach((b) => b.classList.toggle("on", b.dataset.bg === c));
+    };
+    links.forEach((a) => {
+      if (hover) { a.addEventListener("mouseenter", () => pick(a.dataset.skill)); a.addEventListener("mouseleave", () => pick(null)); }
+      a.addEventListener("focus", () => pick(a.dataset.skill));
+    });
+    let auto = -2;
+    effects.push((vh) => {
+      const r = sec.getBoundingClientRect();
+      if (!near(r, vh)) return;
+      const p = clamp(-r.top / (r.height - vh), 0, 1);
+      sec.style.setProperty("--a", reduced ? 1 : clamp(p / 0.3, 0, 1).toFixed(3));           // se abren las palabras
+      sec.style.setProperty("--k", reduced ? 1 : clamp((p - 0.18) / 0.36, 0, 1).toFixed(3));   // sube la lista
+      if (hover) return;
+      const i = p < 0.5 ? -1 : Math.min(2, Math.floor((p - 0.5) / 0.17));   // en el celular la foto cambia con el scroll
+      if (i !== auto) { auto = i; pick(i < 0 ? null : links[i].dataset.skill); }
+    });
+  }
+
+  /* ---------- La foto crece desde un círculo ---------- */
+  function initQuote() {
+    const sec = $("[data-quote]");
+    if (!sec || reduced) return;
+    effects.push((vh) => {
+      const r = sec.getBoundingClientRect();
+      if (!near(r, vh)) return;
+      const p = clamp(-r.top / (r.height - vh), 0, 1);
+      const m = clamp(p / 0.6, 0, 1);
+      sec.style.setProperty("--m", (m * m).toFixed(4));
+      sec.style.setProperty("--t", clamp((p - 0.5) / 0.2, 0, 1).toFixed(3));
+    });
+  }
+
+  /* ---------- Proceso: recorrido horizontal ---------- */
+  function initWay() {
+    const sec = $("[data-way]");
+    if (!sec || reduced || !matchMedia("(min-width: 960px)").matches) return;
+    const track = $("[data-way-t]", sec);
+    sec.classList.add("is-pinned");
+    let dist = 0;
+    const measure = () => {
+      dist = Math.max(0, track.scrollWidth - root.clientWidth);
+      sec.style.height = dist + window.innerHeight + "px";
       request();
-    }
-
-    function frame() {
-      raf = 0;
-      const y = window.scrollY, vw = window.innerWidth, vh = window.innerHeight;
-      let moving = false, active = -1, activeP = 0;
-      rooms.forEach((r) => {
-        const p = r.run ? clamp((y - r.top) / r.run, 0, 1) : 0;
-        const target = p * r.dist;
-        if (!r.loaded && y + vh * 2 > r.top && y < r.top + r.run + vh * 2) {
-          r.loaded = true;   // las obras viajan en horizontal: se cargan antes de entrar a la sala
-          $$("img", r.track).forEach((img) => { img.loading = "eager"; });
-        }
-        if (y + vh > r.top && y < r.top + r.run + vh) {
-          r.x += (target - r.x) * 0.18;
-          if (Math.abs(target - r.x) < 0.4) r.x = target; else moving = true;
-          r.track.style.transform = "translate3d(" + (-r.x).toFixed(1) + "px,0,0)";
-          if (r.mark) r.mark.style.transform = "translate3d(" + (-r.x * 0.22).toFixed(1) + "px,-50%,0)";
-          r.arts.forEach((a, k) => {
-            const d = (r.centers[k] - r.x - vw / 2) / (vw * 0.6);
-            a.style.setProperty("--f", smooth(Math.max(0, 1 - Math.abs(d))).toFixed(3));
-            a.style.setProperty("--s", clamp(d, -1, 1).toFixed(3));
-          });
-          if (y >= r.top - vh * 0.5 && y < r.top + r.run + vh * 0.4) { active = r.i; activeP = p; }
-        } else {
-          r.x = target;
-        }
-      });
-      if (hud) {
-        hud.classList.toggle("is-on", active > -1);
-        if (active > -1) {
-          if (active !== current) {
-            current = active;
-            hudNum.textContent = salas[active].dataset.num;
-            hudName.textContent = salas[active].dataset.name;
-            hudCount.textContent = pad(active + 1);
-          }
-          hudBar.style.transform = "scaleX(" + activeP.toFixed(3) + ")";
-        }
-      }
-      if (moving) raf = requestAnimationFrame(frame);
-    }
-    function request() { if (!raf) raf = requestAnimationFrame(frame); }
-
+    };
     measure();
-    window.addEventListener("scroll", request, { passive: true });
-    let rt = 0;
-    window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(measure, 120); });
-    window.addEventListener("load", () => {
-      measure();
-      // con las salas ya medidas, un enlace #sala-x debe caer en su lugar
-      const target = location.hash && document.getElementById(location.hash.slice(1));
-      if (target) window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY, behavior: "auto" });
-    });
+    window.addEventListener("resize", measure);
+    window.addEventListener("load", measure);
+    effects.push(() => { track.style.transform = "translate3d(" + -clamp(-sec.getBoundingClientRect().top, 0, dist) + "px,0,0)"; });
+  }
 
-    // Obras: inclinación suave y una linterna que sigue el cursor
-    if (!fineHover) return;
-    $$(".art-frame").forEach((frameEl) => {
-      const win = $(".art-window", frameEl);
-      frameEl.addEventListener("mousemove", (e) => {
-        const b = frameEl.getBoundingClientRect();
-        const px = (e.clientX - b.left) / b.width, py = (e.clientY - b.top) / b.height;
-        frameEl.style.setProperty("--ry", ((px - 0.5) * 6).toFixed(2) + "deg");
-        frameEl.style.setProperty("--rx", ((0.5 - py) * 5).toFixed(2) + "deg");
-        win.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
-        win.style.setProperty("--my", (py * 100).toFixed(1) + "%");
-        win.style.setProperty("--hl", "1");
-      });
-      frameEl.addEventListener("mouseout", (e) => {
-        if (frameEl.contains(e.relatedTarget)) return;
-        frameEl.style.setProperty("--ry", "0deg");
-        frameEl.style.setProperty("--rx", "0deg");
-        win.style.setProperty("--hl", "0");
-      });
+  /* ---------- Video del inicio ---------- */
+  function initVideo() {
+    const v = $("[data-hero-video]"), b = $("[data-hero-pause]");
+    if (!v) return;
+    const set = (on) => {
+      if (on) { const p = v.play(); if (p) p.catch(() => {}); } else v.pause();
+      b.textContent = on ? "Pausar video" : "Reproducir video";
+      b.setAttribute("aria-pressed", String(!on));
+    };
+    let wanted = !reduced;
+    set(wanted);
+    b.addEventListener("click", () => { wanted = v.paused; set(wanted); });
+    new IntersectionObserver(([e]) => { if (wanted) { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); } }).observe(v);
+  }
+
+  /* ---------- Tarjetas con dos fotos ---------- */
+  function initCards() {
+    $$(".card").forEach((c) => {
+      if (hover) {
+        c.addEventListener("mouseenter", () => c.classList.add("alt"));
+        c.addEventListener("mouseleave", () => c.classList.remove("alt"));
+      }
     });
+    if (hover) return;
+    effects.push((vh) => $$(".card").forEach((c) => {
+      const r = c.getBoundingClientRect();
+      c.classList.toggle("alt", r.top + r.height / 2 < vh * 0.42);
+    }));
+  }
+
+  /* ---------- Filtros del portafolio ---------- */
+  function initFilters() {
+    const box = $("[data-filters]");
+    if (!box) return;
+    const btns = $$("[data-filter]", box), tiles = $$("[data-tiles] .tile");
+    const apply = (c, now) => {
+      if (!btns.some((b) => b.dataset.filter === c)) c = "todos";
+      btns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === c)));
+      const swap = () => tiles.forEach((t) => { t.hidden = c !== "todos" && t.dataset.cat !== c; });
+      if (document.startViewTransition && !reduced && !now && !document.hidden) document.startViewTransition(swap).ready.catch(() => {});
+      else swap();
+      request();
+    };
+    box.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-filter]");
+      if (!b) return;
+      apply(b.dataset.filter);
+      history.replaceState(null, "", b.dataset.filter === "todos" ? location.pathname : "#" + b.dataset.filter);
+    });
+    if (location.hash) apply(location.hash.slice(1), true);
+    window.addEventListener("hashchange", () => apply(location.hash.slice(1) || "todos"));
+  }
+
+  /* ---------- Visor de fotos ---------- */
+  function initLightbox() {
+    const d = $("[data-lb]"), projects = data.projects || {};
+    if (!d || !d.showModal) return;
+    const track = $("[data-lb-track]", d), prev = $("[data-lb-prev]", d), next = $("[data-lb-next]", d);
+    let slug = null, i = 0, n = 0;
+    const sync = (k) => {
+      i = clamp(k, 0, n - 1);
+      $("[data-lb-i]", d).textContent = pad(i + 1);
+      prev.disabled = i === 0;
+      next.disabled = i === n - 1;
+      $$("img", track).forEach((im, x) => { if (Math.abs(x - i) < 2) im.loading = "eager"; });
+    };
+    const go = (k, now) => {
+      const t = clamp(k, 0, n - 1);
+      track.scrollTo({ left: t * track.clientWidth, behavior: now || reduced ? "auto" : "smooth" });
+      sync(t);
+    };
+    const open = (s, k) => {
+      const p = projects[s];
+      if (slug !== s) {
+        slug = s; n = p.images.length;
+        $("[data-lb-name]", d).textContent = p.name;
+        $("[data-lb-n]", d).textContent = pad(n);
+        track.innerHTML = p.images.map((im) => '<figure><img src="' + im.src + '-1600.webp" srcset="' + im.src + "-800.webp 800w, " + im.src + "-1600.webp " + im.w + 'w" sizes="92vw" width="' + im.w + '" height="' + im.h + '" loading="lazy" decoding="async" alt="' + esc(p.name + ": " + im.title) + '"><figcaption>' + esc(im.title) + "</figcaption></figure>").join("");
+      }
+      d.showModal();
+      lock(true);
+      go(k, true);
+      track.focus({ preventScroll: true });
+    };
+    document.addEventListener("click", (e) => {
+      const t = e.target.closest("[data-open]");
+      if (!t || !projects[t.dataset.open] || e.metaKey || e.ctrlKey) return;
+      e.preventDefault();
+      open(t.dataset.open, Number(t.dataset.i || 0));
+    });
+    d.addEventListener("close", () => lock(false));
+    $("[data-lb-close]", d).addEventListener("click", () => d.close());
+    prev.addEventListener("click", () => go(i - 1));
+    next.addEventListener("click", () => go(i + 1));
+    d.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { e.preventDefault(); go(i + 1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); go(i - 1); }
+    });
+    let t = 0;
+    track.addEventListener("scroll", () => { clearTimeout(t); t = setTimeout(() => sync(Math.round(track.scrollLeft / track.clientWidth)), 80); }, { passive: true });
+    window.addEventListener("resize", () => { if (d.open) go(i, true); });
   }
 
   /* ---------- Formulario: arma el mensaje y lo abre en WhatsApp o correo ---------- */
-  function initContactForm() {
-    const form = $("[data-contact-form]");
+  function initForm() {
+    const form = $("[data-form]");
     if (!form) return;
     const c = data.contact || {};
-    const phone = String(c.whatsapp || "+57 310 525 2177").replace(/\D/g, "");
-    const email = c.email || "arquitectajhoana@gmail.com";
-    const err = $("[data-form-error]", form);
-
     const compose = () => {
-      const f = new FormData(form);
-      const get = (k) => String(f.get(k) || "").trim();
-      let ok = true;
+      const get = (k) => form.elements[k].value.trim();
+      let bad = null;
       ["nombre", "tipo", "mensaje"].forEach((k) => {
-        const field = form.elements[k].closest(".field");
-        const bad = !get(k);
-        field.classList.toggle("is-invalid", bad);
-        if (bad) ok = false;
+        const el = form.elements[k], miss = !get(k);
+        el.closest("label").classList.toggle("bad", miss);
+        el.setAttribute("aria-invalid", String(miss));
+        if (miss && !bad) bad = el;
       });
-      err.hidden = ok;
-      if (!ok) return null;
-      return "Hola Jhoana, soy " + get("nombre") + ".\n" +
-        "Tipo de espacio: " + get("tipo") + (get("ciudad") ? " en " + get("ciudad") : "") + ".\n\n" + get("mensaje");
+      $("[data-form-error]", form).hidden = !bad;
+      if (bad) { bad.focus(); return null; }
+      return "Hola Jhoana, soy " + get("nombre") + ".\nTipo de espacio: " + get("tipo") + (get("ciudad") ? " en " + get("ciudad") : "") + ".\n\n" + get("mensaje");
     };
     form.addEventListener("submit", (e) => {
       e.preventDefault();
-      const text = compose();
-      if (text) window.open("https://wa.me/" + phone + "?text=" + encodeURIComponent(text), "_blank", "noopener");
+      const t = compose();
+      if (t) window.open("https://wa.me/" + c.whatsapp.replace(/\D/g, "") + "?text=" + encodeURIComponent(t), "_blank", "noopener");
     });
     $("[data-send-email]", form).addEventListener("click", () => {
-      const text = compose();
-      if (text) location.href = "mailto:" + email + "?subject=" + encodeURIComponent("Proyecto de diseño interior") + "&body=" + encodeURIComponent(text);
+      const t = compose();
+      if (t) location.href = "mailto:" + c.email + "?subject=" + encodeURIComponent("Proyecto de diseño interior") + "&body=" + encodeURIComponent(t);
     });
   }
 
-  function boot() {
-    safe(initSplash, "initSplash");
-    safe(initNav, "initNav");
-    safe(initHero, "initHero");
-    safe(initGallery, "initGallery");
-    safe(initReveals, "initReveals");
-    safe(initCursor, "initCursor");
-    safe(initLightbox, "initLightbox");
-    safe(initContact, "initContact");
-    safe(initContactForm, "initContactForm");
-    document.documentElement.classList.add("is-ready");
-  }
-
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
-  else boot();
+  [initScroll, initHeader, initTone, initMotion, initPanels, initCounts, initSkills, initQuote, initWay,
+    initVideo, initCards, initFilters, initLightbox, initForm, initIntro].forEach(safe);
+  request();
 })();

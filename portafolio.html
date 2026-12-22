@@ -3,660 +3,144 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Portafolio · Jhoana Osorio, Arquitecta</title>
-  <meta name="description" content="Galería de proyectos de diseño interior de Jhoana Osorio, arquitecta: panaderías, restaurantes, retail, salud y bienestar, 2023 — 2026.">
-  <meta name="theme-color" content="#efece6">
-  <meta name="author" content="Jhoana Marcela Osorio Rodríguez">
-
+  <title>Proyectos · Jhoana Rodríguez, Arquitecta</title>
+  <meta name="description" content="Proyectos de diseño interior de Jhoana Rodríguez: restaurantes, comercio, salud y bienestar, 2023 — 2026.">
+  <meta name="theme-color" content="#181716">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_CO">
-  <meta property="og:title" content="Portafolio · Jhoana Osorio, Arquitecta">
-  <meta property="og:description" content="Galería de proyectos de diseño interior de Jhoana Osorio, arquitecta: panaderías, restaurantes, retail, salud y bienestar, 2023 — 2026.">
+  <meta property="og:title" content="Proyectos · Jhoana Rodríguez, Arquitecta">
+  <meta property="og:description" content="Proyectos de diseño interior de Jhoana Rodríguez: restaurantes, comercio, salud y bienestar, 2023 — 2026.">
   <meta property="og:image" content="https://tinto-y-codigo.github.io/jhoana-osorio-arquitecta/assets/img/og-jhoana-osorio.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap">
-  <link rel="stylesheet" href="styles.css?v=20261222">
-
-  <script>document.documentElement.classList.add("js");</script>
-  <script defer src="lib/manifest.js?v=20261222"></script>
-  <script defer src="main.js?v=20261222"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Italiana&family=Jost:wght@300;400;500&display=swap">
+  <link rel="stylesheet" href="styles.css?v=20261223">
+  <script>document.documentElement.classList.add("js");try{if(sessionStorage.getItem("jr-intro"))document.documentElement.classList.add("seen")}catch(e){}</script>
+  <script defer src="lib/lenis.min.js?v=20261223"></script>
+  <script defer src="lib/manifest.js?v=20261223"></script>
+  <script defer src="main.js?v=20261223"></script>
 </head>
-<body class="page-portfolio">
-  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+<body class="">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
 
-  <!-- Monograma (trazado del logo de la portada del portafolio) -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <symbol id="mono" viewBox="0 0 100 100">
-      <circle cx="50" cy="50" r="48" fill="none" stroke="currentColor" stroke-width="1.6"/>
-      <ellipse cx="50" cy="48" rx="46.5" ry="28" fill="none" stroke="currentColor" stroke-width=".8"/>
-      <ellipse cx="50" cy="48" rx="28" ry="37" fill="none" stroke="currentColor" stroke-width=".8"/>
-      <ellipse cx="50" cy="48" rx="27.5" ry="20" fill="none" stroke="currentColor" stroke-width="1.6"/>
-      <ellipse cx="50" cy="48" rx="8.5" ry="20" fill="none" stroke="currentColor" stroke-width="1.6"/>
-    </symbol>
-  </svg>
-
-  <div class="cursor" data-cursor aria-hidden="true">
-    <span class="cursor-dot"></span>
-    <span class="cursor-ring"><span class="cursor-label">Ver</span></span>
-  </div>
-
-  <header class="nav" data-nav>
-    <a class="brand" href="index.html" aria-label="Jhoana Osorio, inicio">
-      <svg class="brand-mono" aria-hidden="true"><use href="#mono"/></svg>
-      <span class="brand-name">Jhoana Osorio</span>
-    </a>
-    <nav class="nav-links" aria-label="Principal">
-      <a href="portafolio.html" aria-current="page">Portafolio</a>
+  <header class="hd at-top" data-hd>
+    <a class="logo" href="index.html" aria-label="Arquitecta Jhoana Rodriguez, inicio"><span class="logo-a">Jhoana Rodriguez</span><span class="logo-b">Arquitecta</span></a>
+    <a class="hd-pill" href="contacto.html">Hablemos <i aria-hidden="true">→</i></a>
+    <nav class="hd-nav" aria-label="Principal">
       <a href="estudio.html">Estudio</a>
+      <a href="portafolio.html" aria-current=page>Proyectos</a>
       <a href="servicios.html">Servicios</a>
-      <a href="contacto.html" class="nav-cta">Contacto</a>
+      <a href="contacto.html">Contacto</a>
     </nav>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
-      <span class="nav-toggle-label">Menú</span>
-      <span class="nav-toggle-lines" aria-hidden="true"></span>
-    </button>
+    <button class="hd-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-btn>Menú</button>
   </header>
-
   <div class="menu" id="menu" data-menu hidden>
     <nav aria-label="Menú móvil">
-      <a href="index.html"><span>I</span>Inicio</a>
-      <a href="portafolio.html" aria-current="page"><span>II</span>Portafolio</a>
-      <a href="estudio.html"><span>III</span>Estudio</a>
-      <a href="servicios.html"><span>IV</span>Servicios</a>
-      <a href="contacto.html"><span>V</span>Contacto</a>
+      <a href="index.html">Inicio</a>
+      <a href="estudio.html">Estudio</a>
+      <a href="portafolio.html" aria-current=page>Proyectos</a>
+      <a href="servicios.html">Servicios</a>
+      <a href="contacto.html">Contacto</a>
     </nav>
-    <p class="menu-foot">Arquitectura · Diseño interior · Modelado 3D · Renderizado</p>
+    <p><a href="https://wa.me/573105252177?text=Hola%20Jhoana%2C%20vi%20tu%20portafolio%20y%20quiero%20hablar%20de%20un%20proyecto." target="_blank" rel="noopener">+57 310 525 2177</a><br><a href="mailto:arquitectajhoana@gmail.com">arquitectajhoana@gmail.com</a></p>
   </div>
 
   <main id="contenido">
-
-    <section class="pf-hero">
-      <div class="wrap">
-        <p class="eyebrow" data-reveal>Portafolio · 2023 — 2026</p>
-        <h1 class="pf-title" data-reveal><span>Galería</span><span class="pf-title-script" aria-hidden="true">de proyectos</span></h1>
-        <p class="pf-lede" data-reveal>Ocho interiores presentados como salas de una galería. Baja para recorrer cada una; toca cualquier obra para verla completa.</p>
-        <ol class="pf-index" data-reveal>
-          <li><a href="#sala-kaneli"><span>I</span>Kaneli<em>2026</em></a></li>
-          <li><a href="#sala-inity"><span>II</span>Inity<em>2026</em></a></li>
-          <li><a href="#sala-gabo-pr"><span>III</span>Gabo Puerto Rico<em>2026</em></a></li>
-          <li><a href="#sala-estetica"><span>IV</span>Centro de Medicina Estética<em>2025</em></a></li>
-          <li><a href="#sala-natro"><span>V</span>Natro<em>2025</em></a></li>
-          <li><a href="#sala-beret"><span>VI</span>Beret<em>2024</em></a></li>
-          <li><a href="#sala-hogar"><span>VII</span>Farmacia Hogar<em>2024</em></a></li>
-          <li><a href="#sala-gabo-envigado"><span>VIII</span>Gabo Envigado<em>2023</em></a></li>
-        </ol>
-        <p class="pf-cue" aria-hidden="true"><i></i>Entrar a la galería</p>
+    <section class="ph">
+      <div class="wrap ph-in">
+        <div><p class="label" data-r>Portafolio</p>
+        <h1 class="caps ph-t" data-r>
+            <span class="ln"><span>Proyectos</span></span>
+        </h1></div>
+        <p class="small" data-r>De los muros a la última lámpara, cada proyecto construye una identidad que solo le pertenece a esa marca.</p>
       </div>
     </section>
-
-    <section class="sala" id="sala-kaneli" data-sala data-tone="dark" data-num="I" data-name="Kaneli" style="--wall: #2b221c" aria-labelledby="t-kaneli">
-      <div class="sala-stage">
-        <span class="sala-mark" aria-hidden="true">I</span>
-        <div class="sala-track">
-          <header class="sala-intro">
-            <p class="sala-kicker">Sala I · Panadería · 2026</p>
-            <h2 class="sala-title" id="t-kaneli">Kaneli</h2>
-            <p class="sala-text">Una panadería de bóvedas suaves y luz de vela: cielos curvos, ventanales en arco, piso ajedrezado y el neón «Tan dulce como tú» como bienvenida.</p>
-            <button class="sala-open" type="button" data-open="kaneli" data-index="0">Ver las 07 imágenes</button>
-          </header>
-          <figure class="art art--l" style="--r: 1.7778; --oy: 0">
-            <a class="art-frame" href="assets/img/kaneli-01-1600.webp" data-open="kaneli" data-index="0" data-cursor-view aria-label="Ver «Salón principal» en grande">
-              <span class="art-window"><img src="assets/img/kaneli-01-800.webp" srcset="assets/img/kaneli-01-800.webp 800w, assets/img/kaneli-01-1600.webp 1600w" sizes="(min-width: 720px) 62vw, 86vw" width="1600" height="900" loading="lazy" decoding="async" alt="Kaneli — Salón principal"></span>
-            </a>
-            <figcaption class="art-label">
-              <span class="art-no">N.º 01</span>
-              <span class="art-title">Salón principal</span>
-              <span class="art-meta">Kaneli · 2026</span>
-            </figcaption>
-          </figure>
-          <figure class="art art--m" style="--r: 1.7149; --oy: -1">
-            <a class="art-frame" href="assets/img/kaneli-04-1600.webp" data-open="kaneli" data-index="3" data-cursor-view aria-label="Ver «Muro «Tan dulce como tú»» en grande">
-              <span class="art-window"><img src="assets/img/kaneli-04-800.webp" srcset="assets/img/kaneli-04-800.webp 800w, assets/img/kaneli-04-1600.webp 1600w" sizes="(min-width: 720px) 46vw, 76vw" width="1600" height="933" loading="lazy" decoding="async" alt="Kaneli — Muro «Tan dulce como tú»"></span>
-            </a>
-            <figcaption class="art-label">
-              <span class="art-no">N.º 04</span>
-              <span class="art-title">Muro «Tan dulce como tú»</span>
-              <span class="art-meta">Kaneli · 2026</span>
-            </figcaption>
-          </figure>
-          <figure class="art art--s" style="--r: 1.7778; --oy: 1">
-            <a class="art-frame" href="assets/img/kaneli-03-1600.webp" data-open="kaneli" data-index="2" data-cursor-view aria-label="Ver «Banca corrida bajo la bóveda» en grande">
-              <span class="art-window"><img src="assets/img/kaneli-03-800.webp" srcset="assets/img/kaneli-03-800.webp 800w, assets/img/kaneli-03-1600.webp 1600w" sizes="(min-width: 720px) 34vw, 66vw" width="1600" height="900" loading="lazy" decoding="async" alt="Kaneli — Banca corrida bajo la bóveda"></span>
-            </a>
-            <figcaption class="art-label">
-              <span class="art-no">N.º 03</span>
-              <span class="art-title">Banca corrida bajo la bóveda</span>
-              <span class="art-meta">Kaneli · 2026</span>
-            </figcaption>
-          </figure>
-          <figure class="art art--l" style="--r: 1.7778; --oy: 0">
-            <a class="art-frame" href="assets/img/kaneli-02-1600.webp" data-open="kaneli" data-index="1" data-cursor-view aria-label="Ver «Vitrinas y mesas de terrazo» en grande">
-              <span class="art-window"><img src="assets/img/kaneli-02-800.webp" srcset="assets/img/kaneli-02-800.webp 800w, assets/img/kaneli-02-1600.webp 1600w" sizes="(min-width: 720px) 62vw, 86vw" width="1600" height="900" loading="lazy" decoding="async" alt="Kaneli — Vitrinas y mesas de terrazo"></span>
-            </a>
-            <figcaption class="art-label">
-              <span class="art-no">N.º 02</span>
-              <span class="art-title">Vitrinas y mesas de terrazo</span>
-              <span class="art-meta">Kaneli · 2026</span>
-            </figcaption>
-          </figure>
-          <figure class="art art--m" style="--r: 1.7778; --oy: -1">
-            <a class="art-frame" href="assets/img/kaneli-07-1600.webp" data-open="kaneli" data-index="6" data-cursor-view aria-label="Ver «Vista general» en grande">
-              <span class="art-window"><img src="assets/img/kaneli-07-800.webp" srcset="assets/img/kaneli-07-800.webp 800w, assets/img/kaneli-07-1600.webp 1600w" sizes="(min-width: 720px) 46vw, 76vw" width="1600" height="900" loading="lazy" decoding="async" alt="Kaneli — Vista general"></span>
-            </a>
-            <figcaption class="art-label">
-              <span class="art-no">N.º 07</span>
-              <span class="art-title">Vista general</span>
-              <span class="art-meta">Kaneli · 2026</span>
-            </figcaption>
-          </figure>
-        </div>
+    <div class="filters" data-filters>
+      <div class="wrap" role="group" aria-label="Filtrar proyectos">
+        <button type="button" data-filter="todos" aria-pressed="true">Todos<sup>08</sup></button>
+        <button type="button" data-filter="restaurantes" aria-pressed="false">Restaurantes y cafés<sup>03</sup></button>
+        <button type="button" data-filter="comercio" aria-pressed="false">Comercio<sup>03</sup></button>
+        <button type="button" data-filter="bienestar" aria-pressed="false">Salud y bienestar<sup>02</sup></button>
       </div>
-    </section>
-    <section class="sala" id="sala-inity" data-sala data-tone="light" data-num="II" data-name="Inity" style="--wall: #dcd8d2" aria-labelledby="t-inity">
-      <div class="sala-stage">
-        <span class="sala-mark" aria-hidden="true">II</span>
-        <div class="sala-track">
-          <header class="sala-intro">
-            <p class="sala-kicker">Sala II · Tienda de tecnología · 2026</p>
-            <h2 class="sala-title" id="t-inity">Inity</h2>
-            <p class="sala-text">Retail tecnológico en negro y naranja. Retículas metálicas y arcos de acero enmarcan cada categoría, guiados por líneas de luz continua.</p>
-            <button class="sala-open" type="button" data-open="inity" data-index="0">Ver las 06 imágenes</button>
-          </header>
-          <figure class="art art--l" style="--r: 1.7621; --oy: 0">
-            <a class="art-frame" href="assets/img/inity-01-1600.webp" data-open="inity" data-index="0" data-cursor-view aria-label="Ver «Recorrido central» en grande">
-              <span class="art-window"><img src="assets/img/inity-01-800.webp" srcset="assets/img/inity-01-800.webp 800w, assets/img/inity-01-1600.webp 1600w" sizes="(min-width: 720px) 62vw, 86vw" width="1600" height="908" loading="lazy" decoding="async" alt="Inity — Recorrido central"></span>
-            </a>
-            <figcaption class="art-label">
-              <span class="art-no">N.º 01</span>
-              <span class="art-title">Recorrido central</span>
-              <span class="art-meta">Inity · 2026</span>
-            </figcaption>
-          </figure>
-          <figure class="art art--m" style="--r: 1.8100; --oy: 1">
-            <a class="art-frame" href="assets/img/inity-02-1600.webp" data-open="inity" data-index="1" data-cursor-view aria-label="Ver «Fachada» en grande">
-              <span class="art-window"><img src="assets/img/inity-02-800.webp" srcset="assets/img/inity-02-800.webp 800w, assets/img/inity-02-1600.webp 1600w" sizes="(min-width: 720px) 46vw, 76vw" width="1600" height="884" loading="lazy" decoding="async" alt="Inity — Fachada"></span>
-            </a>
-            <figcaption class="art-label">
-              <span class="art-no">N.º 02</span>
-              <span class="art-title">Fachada</span>
-              <span class="art-meta">Inity · 2026</span>
-            </figcaption>
-          </figure>
-          <figure class="art art--s" style="--r: 1.7778; --oy: -1">
-            <a class="art-frame" href="assets/img/inity-03-1600.webp" data-open="inity" data-index="2" data-cursor-view aria-label="Ver «Mostrador de marca» en grande">
-              <span class="art-window"><img src="assets/img/inity-03-800.webp" srcset="assets/img/inity-03-800.webp 800w, assets/img/inity-03-1600.webp 1600w" sizes="(min-width: 720px) 34vw, 66vw" width="1600" height="900" loading="lazy" decoding="async" alt="Inity — Mostrador de marca"></span>
-            </a>
-            <figcaption class="art-label">
-              <span class="art-no">N.º 03</span>
-              <span class="art-title">Mostrador de marca</span>
-              <span class="art-meta">Inity · 2026</span>
-            </figcaption>
-          </figure>
-          <figure class="art art--l" style="--r: 1.7778; --oy: 0">
-            <a class="art-frame" href="assets/img/inity-04-1600.webp" data-open="inity" data-index="3" data-cursor-view aria-label="Ver «Arco de electrodomésticos» en grande">
-              <span class="art-window"><img src="assets/img/inity-04-800.webp" srcset="assets/img/inity-04-800.webp 800w, assets/img/inity-04-1600.webp 1600w" sizes="(min-width: 720px) 62vw, 86vw" width="1600" height="900" loading="lazy" decoding="async" alt="Inity — Arco de electrodomésticos"></span>
-            </a>
-            <figcaption class="art-label">
-              <span class="art-no">N.º 04</span>
-              <span class="art-title">Arco de electrodomésticos</span>
-              <span class="art-meta">Inity · 2026</span>
-            </figcaption>
-          </figure>
-          <figure class="art art--m" style="--r: 1.7778; --oy: 1">
-            <a class="art-frame" href="assets/img/inity-05-1600.webp" data-open="inity" data-index="4" data-cursor-view aria-label="Ver «Vitrinas de audio» en grande">
-              <span class="art-window"><img src="assets/img/inity-05-800.webp" srcset="assets/img/inity-05-800.webp 800w, assets/img/inity-05-1600.webp 1600w" sizes="(min-width: 720px) 46vw, 76vw" width="1600" height="900" loading="lazy" decoding="async" alt="Inity — Vitrinas de audio"></span>
-            </a>
-            <figcaption class="art-label">
-              <span class="art-no">N.º 05</span>
-              <span class="art-title">Vitrinas de audio</span>
-              <span class="art-meta">Inity · 2026</span>
-            </figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-    <section class="sala" id="sala-gabo-pr" data-sala data-tone="dark" data-num="III" data-name="Gabo Puerto Rico" style="--wall: #1d2828" aria-labelledby="t-gabo-pr">
-      <div class="sala-stage">
-        <span class="sala-mark" aria-hidden="true">III</span>
-        <div class="sala-track">
-          <header class="sala-intro">
-            <p class="sala-kicker">Sala III · Restaurante · 2026</p>
-            <h2 class="sala-title" id="t-gabo-pr">Gabo Puerto Rico</h2>
-            <p class="sala-text">Una terraza en altura frente al mar, con arcos de ladrillo, azulejo en rombo y lámparas de cobre; adentro, una nube de páginas acompaña a García Márquez.</p>
-            <button class="sala-open" type="button" data-open="gabo-pr" data-index="0">Ver las 06 imágenes</button>
-          </header>
-          <figure class="art art--l" style="--r: 1.7757; --oy: 0">
-            <a class="art-frame" href="assets/img/gabo-pr-06-1600.webp" data-open="gabo-pr" data-index="5" data-cursor-view aria-label="Ver «Arcos frente al mar» en grande">
-              <span class="art-window"><img src="assets/img/gabo-pr-06-800.webp" srcset="assets/img/gabo-pr-06-800.webp 800w, assets/img/gabo-pr-06-1600.webp 1536w" sizes="(min-width: 720px) 62vw, 86vw" width="1536" height="865" loading="lazy" decoding="async" alt="Gabo Puerto Rico — Arcos frente al mar"></span>
-            </a>
-            <figcaption class="art-label">
-              <span class="art-no">N.º 06</span>
-              <span class="art-title">Arcos frente al mar</span>
-              <span class="art-meta">Gabo Puerto Rico · 2026</span>
-            </figcaption>
-          </figure>
-          <figure class="art art--m" style="--r: 1.7758; --oy: -1">
-            <a class="art-frame" href="assets/img/gabo-pr-01-1600.webp" data-open="gabo-pr" data-index="0" data-cursor-view aria-label="Ver «Barra de cobre» en grande">
-              <span class="art-window"><img src="assets/img/gabo-pr-01-800.webp" srcset="assets/img/gabo-pr-01-800.webp 800w, assets/img/gabo-pr-01-1600.webp 1410w" sizes="(min-width: 720px) 46vw, 76vw" width="1410" height="794" loading="lazy" decoding="async" alt="Gabo Puerto Rico — Barra de cobre"></span>
-            </a>
-            <figcaption class="art-label">
-              <span class="art-no">N.º 01</span>
-              <span class="art-title">Barra de cobre</span>
-              <span class="art-meta">Gabo Puerto Rico · 2026</span>
-            </figcaption>
-          </figure>
-          <figure class="art art--s" style="--r: 1.7716; --oy: 1">
-            <a class="art-frame" href="assets/img/gabo-pr-04-1600.webp" data-open="gabo-pr" data-index="3" data-cursor-view aria-label="Ver «Muro de la memoria» en grande">
-              <span class="art-window"><img src="assets/img/gabo-pr-04-800.webp" srcset="assets/img/gabo-pr-04-800.webp 800w, assets/img/gabo-pr-04-1600.webp 1536w" sizes="(min-width: 720px) 34vw, 66vw" width="1536" height="867" loading="lazy" decoding="async" alt="Gabo Puerto Rico — Muro de la memoria"></span>
-            </a>
-            <figcaption class="art-label">
-              <span class="art-no">N.º 04</span>
-              <span class="art-title">Muro de la memoria</span>
-              <span class="art-meta">Gabo Puerto Rico · 2026</span>
-            </figcaption>
-          </figure>
-          <figure class="art art--l" style="--r: 1.7737; --oy: 0">
-            <a class="art-frame" href="assets/img/gabo-pr-02-1600.webp" data-open="gabo-pr" data-index="1" data-cursor-view aria-label="Ver «Terraza alta» en grande">
-              <span class="art-window"><img src="assets/img/gabo-pr-02-800.webp" srcset="assets/img/gabo-pr-02-800.webp 800w, assets/img/gabo-pr-02-1600.webp 1536w" sizes="(min-width: 720px) 62vw, 86vw" width="1536" height="866" loading="lazy" decoding="async" alt="Gabo Puerto Rico — Terraza alta"></span>
-            </a>
-            <figcaption class="art-label">
-              <span class="art-no">N.º 02</span>
-              <span class="art-title">Terraza alta</span>
-              <span class="art-meta">Gabo Puerto Rico · 2026</span>
-            </figcaption>
-          </figure>
-          <figure class="art art--m" style="--r: 1.7739; --oy: -1">
-            <a class="art-frame" href="assets/img/gabo-pr-05-1600.webp" data-open="gabo-pr" data-index="4" data-cursor-view aria-label="Ver «Salón con sofás» en grande">
-              <span class="art-window"><img src="assets/img/gabo-pr-05-800.webp" srcset="assets/img/gabo-pr-05-800.webp 800w, assets/img/gabo-pr-05-1600.webp 1467w" sizes="(min-width: 720px) 46vw, 76vw" width="1467" height="827" loading="lazy" decoding="async" alt="Gabo Puerto Rico — Salón con sofás"></span>
-            </a>
-            <figcaption class="art-label">
-              <span class="art-no">N.º 05</span>
-              <span class="art-title">Salón con sofás</span>
-              <span class="art-meta">Gabo Puerto Rico · 2026</span>
-            </figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-    <section class="sala" id="sala-estetica" data-sala data-tone="light" data-num="IV" data-name="Centro de Medicina Estética" style="--wall: #ebe5da" aria-labelledby="t-estetica">
-      <div class="sala-stage">
-        <span class="sala-mark" aria-hidden="true">IV</span>
-        <div class="sala-track">
-          <header class="sala-intro">
-            <p class="sala-kicker">Sala IV · Consultorio · 2025</p>
-            <h2 class="sala-title" id="t-estetica">Centro de Medicina Estética</h2>
-            <p class="sala-text">Serenidad en tonos marfil. Arcos iluminados, celosías orgánicas y superficies continuas, de la recepción a las cabinas de tratamiento.</p>
-            <button class="sala-open" type="button" data-open="estetica" data-index="0">Ver las 08 imágenes</button>
-          </header>
-          <figure class="art art--l" style="--r: 1.7778; --oy: 0">
-            <a class="art-frame" href="assets/img/estetica-01-1600.webp" data-open="estetica" data-index="0" data-cursor-view aria-label="Ver «Recepción» en grande">
-              <span class="art-window"><img src="assets/img/estetica-01-800.webp" srcset="assets/img/estetica-01-800.webp 800w, assets/img/estetica-01-1600.webp 1152w" sizes="(min-width: 720px) 62vw, 86vw" width="1152" height="648" loading="lazy" decoding="async" alt="Centro de Medicina Estética — Recepción"></span>
-            </a>
-            <figcaption class="art-label">
-              <span class="art-no">N.º 01</span>
-              <span class="art-title">Recepción</span>
-              <span class="art-meta">Centro de Medicina Estética · 2025</span>
-            </figcaption>
-          </figure>
-          <figure class="art art--s" style="--r: 1.7778; --oy: -1">
-            <a class="art-frame" href="assets/img/estetica-02-1600.webp" data-open="estetica" data-index="1" data-cursor-view aria-label="Ver «Acceso con celosía» en grande">
-              <span class="art-window"><img src="assets/img/estetica-02-800.webp" srcset="assets/img/estetica-02-800.webp 800w, assets/img/estetica-02-1600.webp 1344w" sizes="(min-width: 720px) 34vw, 66vw" width="1344" height="756" loading="lazy" decoding="async" alt="Centro de Medicina Estética — Acceso con celosía"></span>
-            </a>
-            <figcaption class="art-label">
-              <span class="art-no">N.º 02</span>
-              <span class="art-title">Acceso con celosía</span>
-              <span class="art-meta">Centro de Medicina Estética · 2025</span>
-            </figcaption>
-          </figure>
-          <figure class="art art--m" style="--r: 1.7778; --oy: 1">
-            <a class="art-frame" href="assets/img/estetica-05-1600.webp" data-open="estetica" data-index="4" data-cursor-view aria-label="Ver «Cabina de tratamiento» en grande">
-              <span class="art-window"><img src="assets/img/estetica-05-800.webp" srcset="assets/img/estetica-05-800.webp 800w, assets/img/estetica-05-1600.webp 1152w" sizes="(min-width: 720px) 46vw, 76vw" width="1152" height="648" loading="lazy" decoding="async" alt="Centro de Medicina Estética — Cabina de tratamiento"></span>
-            </a>
-            <figcaption class="art-label">
-              <span class="art-no">N.º 05</span>
-              <span class="art-title">Cabina de tratamiento</span>
-              <span class="art-meta">Centro de Medicina Estética · 2025</span>
-            </figcaption>
-          </figure>
-          <figure class="art art--l" style="--r: 1.6667; --oy: 0">
-            <a class="art-frame" href="assets/img/estetica-07-1600.webp" data-open="estetica" data-index="6" data-cursor-view aria-label="Ver «Sala de tratamientos» en grande">
-              <span class="art-window"><img src="assets/img/estetica-07-800.webp" srcset="assets/img/estetica-07-800.webp 800w, assets/img/estetica-07-1600.webp 1260w" sizes="(min-width: 720px) 62vw, 86vw" width="1260" height="756" loading="lazy" decoding="async" alt="Centro de Medicina Estética — Sala de tratamientos"></span>
-            </a>
-            <figcaption class="art-label">
-              <span class="art-no">N.º 07</span>
-              <span class="art-title">Sala de tratamientos</span>
-              <span class="art-meta">Centro de Medicina Estética · 2025</span>
-            </figcaption>
-          </figure>
-          <figure class="art art--s" style="--r: 1.7778; --oy: -1">
-            <a class="art-frame" href="assets/img/estetica-08-1600.webp" data-open="estetica" data-index="7" data-cursor-view aria-label="Ver «Cabina en arco» en grande">
-              <span class="art-window"><img src="assets/img/estetica-08-800.webp" srcset="assets/img/estetica-08-800.webp 800w, assets/img/estetica-08-1600.webp 1344w" sizes="(min-width: 720px) 34vw, 66vw" width="1344" height="756" loading="lazy" decoding="async" alt="Centro de Medicina Estética — Cabina en arco"></span>
-            </a>
-            <figcaption class="art-label">
-              <span class="art-no">N.º 08</span>
-              <span class="art-title">Cabina en arco</span>
-              <span class="art-meta">Centro de Medicina Estética · 2025</span>
-            </figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-    <section class="sala" id="sala-natro" data-sala data-tone="dark" data-num="V" data-name="Natro" style="--wall: #27261f" aria-labelledby="t-natro">
-      <div class="sala-stage">
-        <span class="sala-mark" aria-hidden="true">V</span>
-        <div class="sala-track">
-          <header class="sala-intro">
-            <p class="sala-kicker">Sala V · Estudio de pilates · 2025</p>
-            <h2 class="sala-title" id="t-natro">Natro</h2>
-            <p class="sala-text">Madera clara, muros curvos y frases que invitan a respirar: un estudio de pilates pensado para el movimiento.</p>
-            <button class="sala-open" type="button" data-open="natro" data-index="0">Ver las 08 imágenes</button>
-          </header>
-          <figure class="art art--l" style="--r: 1.7773; --oy: 0">
-            <a class="art-frame" href="assets/img/natro-01-1600.webp" data-open="natro" data-index="0" data-cursor-view aria-label="Ver «Sala de reformers» en grande">
-              <span class="art-window"><img src="assets/img/natro-01-800.webp" srcset="assets/img/natro-01-800.webp 800w, assets/img/natro-01-1600.webp 1500w" sizes="(min-width: 720px) 62vw, 86vw" width="1500" height="844" loading="lazy" decoding="async" alt="Natro — Sala de reformers"></span>
-            </a>
-            <figcaption class="art-label">
-              <span class="art-no">N.º 01</span>
-              <span class="art-title">Sala de reformers</span>
-              <span class="art-meta">Natro · 2025</span>
-            </figcaption>
-          </figure>
-          <figure class="art art--m" style="--r: 1.7773; --oy: -1">
-            <a class="art-frame" href="assets/img/natro-03-1600.webp" data-open="natro" data-index="2" data-cursor-view aria-label="Ver ««Find your flow»» en grande">
-              <span class="art-window"><img src="assets/img/natro-03-800.webp" srcset="assets/img/natro-03-800.webp 800w, assets/img/natro-03-1600.webp 1500w" sizes="(min-width: 720px) 46vw, 76vw" width="1500" height="844" loading="lazy" decoding="async" alt="Natro — «Find your flow»"></span>
-            </a>
-            <figcaption class="art-label">
-              <span class="art-no">N.º 03</span>
-              <span class="art-title">«Find your flow»</span>
-              <span class="art-meta">Natro · 2025</span>
-            </figcaption>
-          </figure>
-          <figure class="art art--s" style="--r: 1.7783; --oy: 1">
-            <a class="art-frame" href="assets/img/natro-06-1600.webp" data-open="natro" data-index="5" data-cursor-view aria-label="Ver «Recepción» en grande">
-              <span class="art-window"><img src="assets/img/natro-06-800.webp" srcset="assets/img/natro-06-800.webp 800w, assets/img/natro-06-1600.webp 1227w" sizes="(min-width: 720px) 34vw, 66vw" width="1227" height="690" loading="lazy" decoding="async" alt="Natro — Recepción"></span>
-            </a>
-            <figcaption class="art-label">
-              <span class="art-no">N.º 06</span>
-              <span class="art-title">Recepción</span>
-              <span class="art-meta">Natro · 2025</span>
-            </figcaption>
-          </figure>
-          <figure class="art art--l" style="--r: 1.7773; --oy: 0">
-            <a class="art-frame" href="assets/img/natro-07-1600.webp" data-open="natro" data-index="6" data-cursor-view aria-label="Ver «Almacenamiento integrado» en grande">
-              <span class="art-window"><img src="assets/img/natro-07-800.webp" srcset="assets/img/natro-07-800.webp 800w, assets/img/natro-07-1600.webp 1500w" sizes="(min-width: 720px) 62vw, 86vw" width="1500" height="844" loading="lazy" decoding="async" alt="Natro — Almacenamiento integrado"></span>
-            </a>
-            <figcaption class="art-label">
-              <span class="art-no">N.º 07</span>
-              <span class="art-title">Almacenamiento integrado</span>
-              <span class="art-meta">Natro · 2025</span>
-            </figcaption>
-          </figure>
-          <figure class="art art--m" style="--r: 1.7773; --oy: -1">
-            <a class="art-frame" href="assets/img/natro-05-1600.webp" data-open="natro" data-index="4" data-cursor-view aria-label="Ver «Sala con muro curvo» en grande">
-              <span class="art-window"><img src="assets/img/natro-05-800.webp" srcset="assets/img/natro-05-800.webp 800w, assets/img/natro-05-1600.webp 1500w" sizes="(min-width: 720px) 46vw, 76vw" width="1500" height="844" loading="lazy" decoding="async" alt="Natro — Sala con muro curvo"></span>
-            </a>
-            <figcaption class="art-label">
-              <span class="art-no">N.º 05</span>
-              <span class="art-title">Sala con muro curvo</span>
-              <span class="art-meta">Natro · 2025</span>
-            </figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-    <section class="sala" id="sala-beret" data-sala data-tone="light" data-num="VI" data-name="Beret" style="--wall: #e7ddcf" aria-labelledby="t-beret">
-      <div class="sala-stage">
-        <span class="sala-mark" aria-hidden="true">VI</span>
-        <div class="sala-track">
-          <header class="sala-intro">
-            <p class="sala-kicker">Sala VI · Boutique · 2024</p>
-            <h2 class="sala-title" id="t-beret">Beret</h2>
-            <p class="sala-text">Líneas orgánicas, exhibidores curvos con luz integrada y nichos en arco que presentan cada prenda como en una galería.</p>
-            <button class="sala-open" type="button" data-open="beret" data-index="0">Ver las 04 imágenes</button>
-          </header>
-          <figure class="art art--l" style="--r: 1.8291; --oy: 0">
-            <a class="art-frame" href="assets/img/beret-01-1600.webp" data-open="beret" data-index="0" data-cursor-view aria-label="Ver «Exhibidores curvos» en grande">
-              <span class="art-window"><img src="assets/img/beret-01-800.webp" srcset="assets/img/beret-01-800.webp 800w, assets/img/beret-01-1600.webp 1231w" sizes="(min-width: 720px) 62vw, 86vw" width="1231" height="673" loading="lazy" decoding="async" alt="Beret — Exhibidores curvos"></span>
-            </a>
-            <figcaption class="art-label">
-              <span class="art-no">N.º 01</span>
-              <span class="art-title">Exhibidores curvos</span>
-              <span class="art-meta">Beret · 2024</span>
-            </figcaption>
-          </figure>
-          <figure class="art art--m" style="--r: 1.8663; --oy: -1">
-            <a class="art-frame" href="assets/img/beret-02-1600.webp" data-open="beret" data-index="1" data-cursor-view aria-label="Ver «Fachada con jardín» en grande">
-              <span class="art-window"><img src="assets/img/beret-02-800.webp" srcset="assets/img/beret-02-800.webp 800w, assets/img/beret-02-1600.webp 1228w" sizes="(min-width: 720px) 46vw, 76vw" width="1228" height="658" loading="lazy" decoding="async" alt="Beret — Fachada con jardín"></span>
-            </a>
-            <figcaption class="art-label">
-              <span class="art-no">N.º 02</span>
-              <span class="art-title">Fachada con jardín</span>
-              <span class="art-meta">Beret · 2024</span>
-            </figcaption>
-          </figure>
-          <figure class="art art--s" style="--r: 1.7263; --oy: 1">
-            <a class="art-frame" href="assets/img/beret-03-1600.webp" data-open="beret" data-index="2" data-cursor-view aria-label="Ver «Salón de prendas» en grande">
-              <span class="art-window"><img src="assets/img/beret-03-800.webp" srcset="assets/img/beret-03-800.webp 800w, assets/img/beret-03-1600.webp 1167w" sizes="(min-width: 720px) 34vw, 66vw" width="1167" height="676" loading="lazy" decoding="async" alt="Beret — Salón de prendas"></span>
-            </a>
-            <figcaption class="art-label">
-              <span class="art-no">N.º 03</span>
-              <span class="art-title">Salón de prendas</span>
-              <span class="art-meta">Beret · 2024</span>
-            </figcaption>
-          </figure>
-          <figure class="art art--l" style="--r: 1.6916; --oy: 0">
-            <a class="art-frame" href="assets/img/beret-04-1600.webp" data-open="beret" data-index="3" data-cursor-view aria-label="Ver «Percheros iluminados» en grande">
-              <span class="art-window"><img src="assets/img/beret-04-800.webp" srcset="assets/img/beret-04-800.webp 800w, assets/img/beret-04-1600.webp 1108w" sizes="(min-width: 720px) 62vw, 86vw" width="1108" height="655" loading="lazy" decoding="async" alt="Beret — Percheros iluminados"></span>
-            </a>
-            <figcaption class="art-label">
-              <span class="art-no">N.º 04</span>
-              <span class="art-title">Percheros iluminados</span>
-              <span class="art-meta">Beret · 2024</span>
-            </figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-    <section class="sala" id="sala-hogar" data-sala data-tone="dark" data-num="VII" data-name="Farmacia Hogar" style="--wall: #202224" aria-labelledby="t-hogar">
-      <div class="sala-stage">
-        <span class="sala-mark" aria-hidden="true">VII</span>
-        <div class="sala-track">
-          <header class="sala-intro">
-            <p class="sala-kicker">Sala VII · Farmacia · 2024</p>
-            <h2 class="sala-title" id="t-hogar">Farmacia Hogar</h2>
-            <p class="sala-text">Listones de madera, estanterías metálicas negras y mármol para un servicio de 24 horas, con planos de fachada y cortes para obra.</p>
-            <button class="sala-open" type="button" data-open="hogar" data-index="0">Ver las 16 imágenes</button>
-          </header>
-          <figure class="art art--l" style="--r: 1.7778; --oy: 0">
-            <a class="art-frame" href="assets/img/hogar-01-1600.webp" data-open="hogar" data-index="0" data-cursor-view aria-label="Ver «Salón de ventas» en grande">
-              <span class="art-window"><img src="assets/img/hogar-01-800.webp" srcset="assets/img/hogar-01-800.webp 800w, assets/img/hogar-01-1600.webp 1600w" sizes="(min-width: 720px) 62vw, 86vw" width="1600" height="900" loading="lazy" decoding="async" alt="Farmacia Hogar — Salón de ventas"></span>
-            </a>
-            <figcaption class="art-label">
-              <span class="art-no">N.º 01</span>
-              <span class="art-title">Salón de ventas</span>
-              <span class="art-meta">Farmacia Hogar · 2024</span>
-            </figcaption>
-          </figure>
-          <figure class="art art--m" style="--r: 1.7778; --oy: -1">
-            <a class="art-frame" href="assets/img/hogar-02-1600.webp" data-open="hogar" data-index="1" data-cursor-view aria-label="Ver «Fachada 24 horas» en grande">
-              <span class="art-window"><img src="assets/img/hogar-02-800.webp" srcset="assets/img/hogar-02-800.webp 800w, assets/img/hogar-02-1600.webp 1600w" sizes="(min-width: 720px) 46vw, 76vw" width="1600" height="900" loading="lazy" decoding="async" alt="Farmacia Hogar — Fachada 24 horas"></span>
-            </a>
-            <figcaption class="art-label">
-              <span class="art-no">N.º 02</span>
-              <span class="art-title">Fachada 24 horas</span>
-              <span class="art-meta">Farmacia Hogar · 2024</span>
-            </figcaption>
-          </figure>
-          <figure class="art art--s" style="--r: 1.7778; --oy: 1">
-            <a class="art-frame" href="assets/img/hogar-03-1600.webp" data-open="hogar" data-index="2" data-cursor-view aria-label="Ver «Punto de pago» en grande">
-              <span class="art-window"><img src="assets/img/hogar-03-800.webp" srcset="assets/img/hogar-03-800.webp 800w, assets/img/hogar-03-1600.webp 1152w" sizes="(min-width: 720px) 34vw, 66vw" width="1152" height="648" loading="lazy" decoding="async" alt="Farmacia Hogar — Punto de pago"></span>
-            </a>
-            <figcaption class="art-label">
-              <span class="art-no">N.º 03</span>
-              <span class="art-title">Punto de pago</span>
-              <span class="art-meta">Farmacia Hogar · 2024</span>
-            </figcaption>
-          </figure>
-          <figure class="art art--l" style="--r: 1.7778; --oy: 0">
-            <a class="art-frame" href="assets/img/hogar-08-1600.webp" data-open="hogar" data-index="7" data-cursor-view aria-label="Ver «Sala de espera» en grande">
-              <span class="art-window"><img src="assets/img/hogar-08-800.webp" srcset="assets/img/hogar-08-800.webp 800w, assets/img/hogar-08-1600.webp 1152w" sizes="(min-width: 720px) 62vw, 86vw" width="1152" height="648" loading="lazy" decoding="async" alt="Farmacia Hogar — Sala de espera"></span>
-            </a>
-            <figcaption class="art-label">
-              <span class="art-no">N.º 08</span>
-              <span class="art-title">Sala de espera</span>
-              <span class="art-meta">Farmacia Hogar · 2024</span>
-            </figcaption>
-          </figure>
-          <figure class="art art--m" style="--r: 1.7779; --oy: -1">
-            <a class="art-frame" href="assets/img/hogar-15-1600.webp" data-open="hogar" data-index="14" data-cursor-view aria-label="Ver «Plano de fachada» en grande">
-              <span class="art-window"><img src="assets/img/hogar-15-800.webp" srcset="assets/img/hogar-15-800.webp 800w, assets/img/hogar-15-1600.webp 1273w" sizes="(min-width: 720px) 46vw, 76vw" width="1273" height="716" loading="lazy" decoding="async" alt="Farmacia Hogar — Plano de fachada"></span>
-            </a>
-            <figcaption class="art-label">
-              <span class="art-no">N.º 15</span>
-              <span class="art-title">Plano de fachada</span>
-              <span class="art-meta">Farmacia Hogar · 2024</span>
-            </figcaption>
-          </figure>
-          <figure class="art art--s" style="--r: 1.7929; --oy: 1">
-            <a class="art-frame" href="assets/img/hogar-16-1600.webp" data-open="hogar" data-index="15" data-cursor-view aria-label="Ver «Corte y materiales» en grande">
-              <span class="art-window"><img src="assets/img/hogar-16-800.webp" srcset="assets/img/hogar-16-800.webp 800w, assets/img/hogar-16-1600.webp 1264w" sizes="(min-width: 720px) 34vw, 66vw" width="1264" height="705" loading="lazy" decoding="async" alt="Farmacia Hogar — Corte y materiales"></span>
-            </a>
-            <figcaption class="art-label">
-              <span class="art-no">N.º 16</span>
-              <span class="art-title">Corte y materiales</span>
-              <span class="art-meta">Farmacia Hogar · 2024</span>
-            </figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-    <section class="sala" id="sala-gabo-envigado" data-sala data-tone="light" data-num="VIII" data-name="Gabo Envigado" style="--wall: #e2ddd1" aria-labelledby="t-gabo-envigado">
-      <div class="sala-stage">
-        <span class="sala-mark" aria-hidden="true">VIII</span>
-        <div class="sala-track">
-          <header class="sala-intro">
-            <p class="sala-kicker">Sala VIII · Restaurante · 2023</p>
-            <h2 class="sala-title" id="t-gabo-envigado">Gabo Envigado</h2>
-            <p class="sala-text">Un comedor que se siente jardín: arcos con rejas de forja, enredaderas y una luz ámbar que dibuja montañas sobre el muro.</p>
-            <button class="sala-open" type="button" data-open="gabo-envigado" data-index="0">Ver las 05 imágenes</button>
-          </header>
-          <figure class="art art--l" style="--r: 1.7778; --oy: 0">
-            <a class="art-frame" href="assets/img/gabo-envigado-01-1600.webp" data-open="gabo-envigado" data-index="0" data-cursor-view aria-label="Ver «Comedor de montañas» en grande">
-              <span class="art-window"><img src="assets/img/gabo-envigado-01-800.webp" srcset="assets/img/gabo-envigado-01-800.webp 800w, assets/img/gabo-envigado-01-1600.webp 1600w" sizes="(min-width: 720px) 62vw, 86vw" width="1600" height="900" loading="lazy" decoding="async" alt="Gabo Envigado — Comedor de montañas"></span>
-            </a>
-            <figcaption class="art-label">
-              <span class="art-no">N.º 01</span>
-              <span class="art-title">Comedor de montañas</span>
-              <span class="art-meta">Gabo Envigado · 2023</span>
-            </figcaption>
-          </figure>
-          <figure class="art art--m" style="--r: 1.7773; --oy: -1">
-            <a class="art-frame" href="assets/img/gabo-envigado-03-1600.webp" data-open="gabo-envigado" data-index="2" data-cursor-view aria-label="Ver «Salón de arcos» en grande">
-              <span class="art-window"><img src="assets/img/gabo-envigado-03-800.webp" srcset="assets/img/gabo-envigado-03-800.webp 800w, assets/img/gabo-envigado-03-1600.webp 1500w" sizes="(min-width: 720px) 46vw, 76vw" width="1500" height="844" loading="lazy" decoding="async" alt="Gabo Envigado — Salón de arcos"></span>
-            </a>
-            <figcaption class="art-label">
-              <span class="art-no">N.º 03</span>
-              <span class="art-title">Salón de arcos</span>
-              <span class="art-meta">Gabo Envigado · 2023</span>
-            </figcaption>
-          </figure>
-          <figure class="art art--s" style="--r: 1.7749; --oy: 1">
-            <a class="art-frame" href="assets/img/gabo-envigado-04-1600.webp" data-open="gabo-envigado" data-index="3" data-cursor-view aria-label="Ver «Acceso» en grande">
-              <span class="art-window"><img src="assets/img/gabo-envigado-04-800.webp" srcset="assets/img/gabo-envigado-04-800.webp 800w, assets/img/gabo-envigado-04-1600.webp 1498w" sizes="(min-width: 720px) 34vw, 66vw" width="1498" height="844" loading="lazy" decoding="async" alt="Gabo Envigado — Acceso"></span>
-            </a>
-            <figcaption class="art-label">
-              <span class="art-no">N.º 04</span>
-              <span class="art-title">Acceso</span>
-              <span class="art-meta">Gabo Envigado · 2023</span>
-            </figcaption>
-          </figure>
-          <figure class="art art--l" style="--r: 1.7773; --oy: 0">
-            <a class="art-frame" href="assets/img/gabo-envigado-02-1600.webp" data-open="gabo-envigado" data-index="1" data-cursor-view aria-label="Ver «Galería verde» en grande">
-              <span class="art-window"><img src="assets/img/gabo-envigado-02-800.webp" srcset="assets/img/gabo-envigado-02-800.webp 800w, assets/img/gabo-envigado-02-1600.webp 1500w" sizes="(min-width: 720px) 62vw, 86vw" width="1500" height="844" loading="lazy" decoding="async" alt="Gabo Envigado — Galería verde"></span>
-            </a>
-            <figcaption class="art-label">
-              <span class="art-no">N.º 02</span>
-              <span class="art-title">Galería verde</span>
-              <span class="art-meta">Gabo Envigado · 2023</span>
-            </figcaption>
-          </figure>
-          <figure class="art art--m" style="--r: 1.7776; --oy: -1">
-            <a class="art-frame" href="assets/img/gabo-envigado-05-1600.webp" data-open="gabo-envigado" data-index="4" data-cursor-view aria-label="Ver «Barra de piedra» en grande">
-              <span class="art-window"><img src="assets/img/gabo-envigado-05-800.webp" srcset="assets/img/gabo-envigado-05-800.webp 800w, assets/img/gabo-envigado-05-1600.webp 1319w" sizes="(min-width: 720px) 46vw, 76vw" width="1319" height="742" loading="lazy" decoding="async" alt="Gabo Envigado — Barra de piedra"></span>
-            </a>
-            <figcaption class="art-label">
-              <span class="art-no">N.º 05</span>
-              <span class="art-title">Barra de piedra</span>
-              <span class="art-meta">Gabo Envigado · 2023</span>
-            </figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <section class="pf-end">
-      <div class="wrap pf-end-inner">
-        <p class="eyebrow" data-reveal>Fin del recorrido</p>
-        <h2 class="cta-band-title" data-reveal>¿El próximo espacio<br>de la galería es el tuyo?</h2>
-        <div class="cta-band-actions" data-reveal>
-          <a class="btn btn--brass" href="https://wa.me/573105252177?text=Hola%20Jhoana%2C%20vi%20tu%20portafolio%20y%20quiero%20hablar%20de%20un%20proyecto." target="_blank" rel="noopener">Escribir por WhatsApp</a>
-          <a class="btn btn--line" href="contacto.html">Ver contacto</a>
-        </div>
-      </div>
-    </section>
-
-    <div class="hud" data-hud aria-hidden="true">
-      <span class="hud-num" data-hud-num>I</span>
-      <span class="hud-name" data-hud-name>Kaneli</span>
-      <span class="hud-bar"><b data-hud-bar></b></span>
-      <span class="hud-count"><span data-hud-count>01</span> / 08</span>
     </div>
+    <section class="grid-s" aria-label="Listado de proyectos">
+      <div class="wrap tiles" data-tiles>
+        <a class="tile" href="proyecto-kaneli.html" data-cat="restaurantes">
+          <span class="rv" data-r><img style="object-position:26% 50%" src="assets/img/kaneli-04-1600.webp" srcset="assets/img/kaneli-04-800.webp 800w, assets/img/kaneli-04-1600.webp 1600w" sizes="(min-width: 1100px) 23vw, (min-width: 720px) 47vw, 92vw" width="1600" height="933" loading="lazy" decoding="async" alt="Kaneli: Muro «Tan dulce como tú»"></span>
+          <span class="tile-t"><span class="label">Panadería</span><strong class="caps">Kaneli</strong><span>2026</span></span>
+        </a>
+        <a class="tile" href="proyecto-inity.html" data-cat="comercio">
+          <span class="rv" data-r><img style="object-position:46% 50%" src="assets/img/inity-02-1600.webp" srcset="assets/img/inity-02-800.webp 800w, assets/img/inity-02-1600.webp 1600w" sizes="(min-width: 1100px) 23vw, (min-width: 720px) 47vw, 92vw" width="1600" height="884" loading="lazy" decoding="async" alt="Inity: Fachada"></span>
+          <span class="tile-t"><span class="label">Tienda de tecnología</span><strong class="caps">Inity</strong><span>2026</span></span>
+        </a>
+        <a class="tile" href="proyecto-gabo-pr.html" data-cat="restaurantes">
+          <span class="rv" data-r><img style="object-position:50% 50%" src="assets/img/gabo-pr-01-1600.webp" srcset="assets/img/gabo-pr-01-800.webp 800w, assets/img/gabo-pr-01-1600.webp 1410w" sizes="(min-width: 1100px) 23vw, (min-width: 720px) 47vw, 92vw" width="1410" height="794" loading="lazy" decoding="async" alt="Gabo Puerto Rico: Barra de cobre"></span>
+          <span class="tile-t"><span class="label">Restaurante</span><strong class="caps">Gabo Puerto Rico</strong><span>Puerto Rico, 2026</span></span>
+        </a>
+        <a class="tile" href="proyecto-estetica.html" data-cat="bienestar">
+          <span class="rv" data-r><img style="object-position:50% 50%" src="assets/img/estetica-07-1600.webp" srcset="assets/img/estetica-07-800.webp 800w, assets/img/estetica-07-1600.webp 1260w" sizes="(min-width: 1100px) 23vw, (min-width: 720px) 47vw, 92vw" width="1260" height="756" loading="lazy" decoding="async" alt="Centro de Medicina Estética: Sala de tratamientos"></span>
+          <span class="tile-t"><span class="label">Consultorio</span><strong class="caps">Centro de Medicina Estética</strong><span>2025</span></span>
+        </a>
+        <a class="tile" href="proyecto-natro.html" data-cat="bienestar">
+          <span class="rv" data-r><img style="object-position:30% 50%" src="assets/img/natro-03-1600.webp" srcset="assets/img/natro-03-800.webp 800w, assets/img/natro-03-1600.webp 1500w" sizes="(min-width: 1100px) 23vw, (min-width: 720px) 47vw, 92vw" width="1500" height="844" loading="lazy" decoding="async" alt="Natro: «Find your flow»"></span>
+          <span class="tile-t"><span class="label">Estudio de pilates</span><strong class="caps">Natro</strong><span>2025</span></span>
+        </a>
+        <a class="tile" href="proyecto-beret.html" data-cat="comercio">
+          <span class="rv" data-r><img style="object-position:36% 50%" src="assets/img/beret-02-1600.webp" srcset="assets/img/beret-02-800.webp 800w, assets/img/beret-02-1600.webp 1228w" sizes="(min-width: 1100px) 23vw, (min-width: 720px) 47vw, 92vw" width="1228" height="658" loading="lazy" decoding="async" alt="Beret: Fachada con jardín"></span>
+          <span class="tile-t"><span class="label">Boutique</span><strong class="caps">Beret</strong><span>2024</span></span>
+        </a>
+        <a class="tile" href="proyecto-hogar.html" data-cat="comercio">
+          <span class="rv" data-r><img style="object-position:30% 50%" src="assets/img/hogar-02-1600.webp" srcset="assets/img/hogar-02-800.webp 800w, assets/img/hogar-02-1600.webp 1600w" sizes="(min-width: 1100px) 23vw, (min-width: 720px) 47vw, 92vw" width="1600" height="900" loading="lazy" decoding="async" alt="Farmacia Hogar: Fachada 24 horas"></span>
+          <span class="tile-t"><span class="label">Farmacia</span><strong class="caps">Farmacia Hogar</strong><span>2024</span></span>
+        </a>
+        <a class="tile" href="proyecto-gabo-envigado.html" data-cat="restaurantes">
+          <span class="rv" data-r><img style="object-position:50% 50%" src="assets/img/gabo-envigado-04-1600.webp" srcset="assets/img/gabo-envigado-04-800.webp 800w, assets/img/gabo-envigado-04-1600.webp 1498w" sizes="(min-width: 1100px) 23vw, (min-width: 720px) 47vw, 92vw" width="1498" height="844" loading="lazy" decoding="async" alt="Gabo Envigado: Acceso"></span>
+          <span class="tile-t"><span class="label">Restaurante</span><strong class="caps">Gabo Envigado</strong><span>Envigado, Colombia, 2023</span></span>
+        </a>
+      </div>
+    </section>
   </main>
 
-  <footer class="footer">
+  <section class="talk" data-dark aria-labelledby="talk-t">
+    <div class="talk-bg" aria-hidden="true"><img src="assets/img/gabo-envigado-03-1600.webp" srcset="assets/img/gabo-envigado-03-800.webp 800w, assets/img/gabo-envigado-03-1600.webp 1500w" sizes="100vw" width="1500" height="844" loading="lazy" decoding="async" alt=""></div>
     <div class="wrap">
-      <div class="footer-mark">
-        <svg class="footer-mono" aria-hidden="true"><use href="#mono"/></svg>
-        <p class="footer-name">Jhoana Osorio</p>
-        <p class="footer-script" aria-hidden="true">Arquitecta</p>
+      <p class="label" data-r>Contacto</p>
+      <div class="talk-top">
+        <h2 class="talk-title" id="talk-t" data-r><a href="contacto.html">Hablemos <em>de tu espacio</em> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M7 4h13v13" fill="none" stroke="currentColor" stroke-width="1"/></svg></a></h2>
+        <p class="talk-text" data-r>Restaurantes, cafés, boutiques, consultorios y comercios: cuéntale a Jhoana qué local tienes y en qué etapa está.</p>
       </div>
-      <div class="footer-row">
-        <p>Arquitectura · Diseño interior · Modelado 3D · Renderizado</p>
-        <nav aria-label="Pie de página">
-          <a href="index.html">Inicio</a>
-          <a href="portafolio.html">Portafolio</a>
-          <a href="estudio.html">Estudio</a>
-          <a href="servicios.html">Servicios</a>
-          <a href="contacto.html">Contacto</a>
-        </nav>
-        <p class="footer-contact"><a href="https://wa.me/573105252177" target="_blank" rel="noopener">+57 310 525 2177</a><a href="mailto:arquitectajhoana@gmail.com">arquitectajhoana@gmail.com</a></p>
-        <p>© 2026 Jhoana Marcela Osorio Rodríguez</p>
+      <div class="talk-cols" data-r>
+        <div><p class="label">Proyectos nuevos</p><p><a href="mailto:arquitectajhoana@gmail.com">arquitectajhoana@gmail.com</a><br><a href="https://wa.me/573105252177?text=Hola%20Jhoana%2C%20vi%20tu%20portafolio%20y%20quiero%20hablar%20de%20un%20proyecto." target="_blank" rel="noopener">+57 310 525 2177</a></p></div>
+        <div><p class="label">Proyectos en</p><p>Colombia<br>Puerto Rico</p></div>
+        <div><p class="label">Disciplinas</p><p>Arquitectura · Diseño interior<br>Modelado 3D · Renderizado</p></div>
+        <a class="pill" href="https://wa.me/573105252177?text=Hola%20Jhoana%2C%20vi%20tu%20portafolio%20y%20quiero%20hablar%20de%20un%20proyecto." target="_blank" rel="noopener">Escribir por WhatsApp</a>
       </div>
     </div>
+  </section>
+
+  <footer class="ft" data-dark>
+    <a class="logo" href="index.html" aria-label="Inicio"><span class="logo-a">Jhoana Rodriguez</span><span class="logo-b">Arquitecta</span></a>
+    <nav aria-label="Pie de página">
+      <a href="index.html">Inicio</a>
+      <a href="estudio.html">Estudio</a>
+      <a href="portafolio.html" aria-current=page>Proyectos</a>
+      <a href="servicios.html">Servicios</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+    <p>© 2026 Jhoana Marcela Osorio Rodríguez</p>
   </footer>
 
-  <div class="curtain" data-curtain aria-hidden="true"></div>
-  <dialog class="lightbox" data-lightbox aria-labelledby="lb-name">
+  <dialog class="lb" data-lb aria-labelledby="lb-name" data-lenis-prevent>
     <div class="lb-bar">
-      <p class="lb-title"><span class="lb-num" data-lb-num></span><span id="lb-name" data-lb-name></span><em data-lb-type></em></p>
-      <p class="lb-count" aria-live="polite"><span data-lb-current>01</span> / <span data-lb-total>01</span></p>
-      <button class="lb-close" type="button" data-lb-close>Cerrar</button>
+      <p id="lb-name" data-lb-name></p>
+      <p aria-live="polite"><span data-lb-i>01</span> / <span data-lb-n>01</span></p>
+      <button type="button" data-lb-close>Cerrar</button>
     </div>
     <div class="lb-track" data-lb-track tabindex="0" aria-label="Imágenes del proyecto"></div>
-    <button class="lb-arrow lb-prev" type="button" data-lb-prev aria-label="Imagen anterior">
-      <svg viewBox="0 0 40 12" aria-hidden="true"><path d="M40 6H2M7 1 2 6l5 5" fill="none" stroke="currentColor"/></svg>
-    </button>
-    <button class="lb-arrow lb-next" type="button" data-lb-next aria-label="Imagen siguiente">
-      <svg viewBox="0 0 40 12" aria-hidden="true"><path d="M0 6h38M33 1l5 5-5 5" fill="none" stroke="currentColor"/></svg>
-    </button>
-    <div class="lb-thumbs" data-lb-thumbs></div>
+    <button class="lb-arrow lb-prev" type="button" data-lb-prev aria-label="Imagen anterior">←</button>
+    <button class="lb-arrow lb-next" type="button" data-lb-next aria-label="Imagen siguiente">→</button>
   </dialog>
 </body>
 </html>

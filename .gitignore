@@ -1,7 +1,6 @@
 # Material fuente (no se publica)
 *.pdf
 assets/photos/
-tools/
 .DS_Store
 .claude/
 marca/
